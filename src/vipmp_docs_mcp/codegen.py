@@ -130,8 +130,8 @@ def _csharp(method: str, path: str, body: dict[str, Any] | None) -> str:
         "using var client = new HttpClient();",
         f"using var request = new HttpRequestMessage(HttpMethod.{method.capitalize()},",
         f'    $"{{Env("VIPMP_BASE_URL")}}{path}");',
-        'request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", '
-        'Env("VIPMP_ACCESS_TOKEN"));',
+        "request.Headers.Authorization =",
+        '    new AuthenticationHeaderValue("Bearer", Env("VIPMP_ACCESS_TOKEN"));',
         'request.Headers.Add("X-Api-Key", Env("VIPMP_API_KEY"));',
         'request.Headers.Add("X-Request-Id", Guid.NewGuid().ToString());',
         'request.Headers.Add("X-Correlation-Id", Guid.NewGuid().ToString());',

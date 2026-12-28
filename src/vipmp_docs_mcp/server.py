@@ -32,6 +32,10 @@ Language = Literal["curl", "powershell", "python", "csharp"]
 Stream = Literal["production", "sandbox", "upcoming"]
 
 _SITE = "https://developer.adobe.com"
+_VALIDATION_CAVEAT = (
+    "_Checked against Adobe's samples and field tables. Adobe publishes no formal schema, "
+    "so a clean result doesn't guarantee the request will be accepted._"
+)
 _MAX_PAGE_LENGTH = 40_000
 _MAX_PASSAGE_LENGTH = 1_800
 _MAX_SEARCH_RESULTS = 10
@@ -387,8 +391,7 @@ def validate_vipmp_request(endpoint: str, body_json: str) -> str:
             "",
             *(_issue_line(issue) for issue in issues),
             "",
-            "_Checked against Adobe's samples and field tables. Adobe publishes no formal "
-            "schema, so a clean result doesn't guarantee the request will be accepted._",
+            _VALIDATION_CAVEAT,
         ]
     )
 
