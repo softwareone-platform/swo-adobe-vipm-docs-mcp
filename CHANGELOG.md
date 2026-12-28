@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **A content bundle built from Adobe's own Markdown** (`AdobeDocs/VIPMP`), for the
+  tools to move to in the next change. Nothing reads it yet, so tool output is
+  unchanged. Compared with scraping the site, it has 123 numeric error codes instead
+  of 14, 39 endpoints instead of 16, every table in the page text, and the sandbox,
+  Bridge and AI Kit pages.
+- `publish-content.yml` checks Adobe's repository hourly and publishes the bundle to
+  the `content` branch when the content changes. A failed check publishes nothing
+  and opens an issue.
+
 ## [0.14.0] — 2026-07-29
 
 Tool output is unchanged, but this release **requires `mcp` 2.x** — see the

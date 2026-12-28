@@ -25,8 +25,8 @@ Requires **Python 3.12+**.
 
 ```bash
 # Lint + format — CI gates all four paths
-ruff check src/ tests/ scripts/ examples/
-ruff format src/ tests/ scripts/ examples/
+ruff check src/ builder/ tests/ scripts/ examples/
+ruff format src/ builder/ tests/ scripts/ examples/
 
 # Fast unit tests (mocked httpx, no network)
 pytest -v
@@ -60,6 +60,52 @@ src/vipmp_docs_mcp/
 ```
 
 Tests live in `tests/` with synthetic HTML fixtures in `tests/conftest.py`.
+
+## The content bundle
+
+The server is moving from scraping developer.adobe.com to a bundle built from Adobe's
+Markdown source. Both exist until the tools have moved over.
+
+```
+builder/vipmp_content_builder/   # Runs in CI only; not part of the package
+├── markdown.py                  # Sections, tables, link rewriting
+├── endpoints.py                 # Operations, and which page documents each
+├── tables.py                    # Error codes, fields, statuses, validation rules
+├── releases.py                  # Release notes
+├── checks.py                    # What stops a bundle being published
+└── build.py                     # Ties them together
+src/vipmp_docs_mcp/bundle/       # Reads the bundle; shipped to users
+├── models.py                    # The format, shared with the builder
+├── store.py                     # Loads it and updates it in the background
+└── search.py                    # Ranks pages
+```
+
+Build it locally:
+
+```bash
+git clone --filter=blob:none https://github.com/AdobeDocs/VIPMP.git ../VIPMP
+PYTHONPATH=src:builder python -m vipmp_content_builder --source ../VIPMP --output /tmp/content
+```
+
+[`publish-content.yml`](.github/workflows/publish-content.yml) does the same hourly and
+pushes to the `content` branch, which needs no PR or release.
+
+**When it opens an issue**, nothing was published and users keep the last good content.
+The usual cause is a table layout the builder doesn't know: add its column names in
+`tables.py`, with a test. If a large drop in counts is genuine, run the workflow by hand
+with *accept large drops* ticked.
+
+**To roll back**, disable the workflow, then run it by hand with an older Adobe commit
+as `adobe_ref`. Leave it disabled until the problem is fixed, or the next hourly run will
+publish the newer content again.
+
+**Changing the format:** servers ignore fields they don't know, so adding one is safe.
+Anything else needs a new `FORMAT_VERSION`, which publishes to a new directory and
+leaves installed servers on the old one.
+
+**Before a release**, refresh the copy shipped in the package, which is used offline and
+on first run: copy `v1/content.json` from the `content` branch to
+`src/vipmp_docs_mcp/data/content-v1.json`.
 
 ## Adding a new tool
 
@@ -128,8 +174,8 @@ The automation only ever produces **minor** bumps, so a patch release — like
 
 2. **Full pre-tag check:**
    ```bash
-   ruff check src/ tests/ scripts/ examples/
-   ruff format --check src/ tests/ scripts/ examples/
+   ruff check src/ builder/ tests/ scripts/ examples/
+   ruff format --check src/ builder/ tests/ scripts/ examples/
    pytest --cov=vipmp_docs_mcp --cov-report=term
    python scripts/smoke_test.py
    ```

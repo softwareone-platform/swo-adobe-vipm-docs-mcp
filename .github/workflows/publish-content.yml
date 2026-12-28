@@ -1,0 +1,162 @@
+name: Publish content
+
+# Rebuilds the content bundle from Adobe's docs repository and publishes it to the
+# `content` branch, where installed servers look for updates. Nothing is published
+# when the content is unchanged or a check fails. See CONTRIBUTING.md.
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+    inputs:
+      adobe_ref:
+        description: 'AdobeDocs/VIPMP commit or branch to build'
+        default: 'main'
+      accept_drops:
+        description: 'Accept large drops in counts'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+jobs:
+  # Reads third-party content, so it gets no write access. The builder needs only the
+  # standard library, so nothing is installed either.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+      commit: ${{ steps.build.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AdobeDocs/VIPMP
+          ref: ${{ inputs.adobe_ref || 'main' }}
+          path: adobe
+          sparse-checkout: src/pages
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Get the published bundle
+        run: |
+          # Exit code 2 means the branch doesn't exist yet. Any other failure must stop
+          # the job, or the comparison with the published content would be skipped.
+          status=0
+          git ls-remote --exit-code --heads "$REPOSITORY" content > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git clone --quiet --depth 1 --branch content "$REPOSITORY" published
+          elif [ "$status" -ne 2 ]; then
+            exit "$status"
+          fi
+        env:
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
+
+      - name: Build and check
+        id: build
+        run: |
+          set -o pipefail
+          python -m vipmp_content_builder --source adobe --output out \
+            --previous published/v1/content.json ${EXTRA:+"$EXTRA"} | tee build.log
+        env:
+          PYTHONPATH: src:builder
+          EXTRA: ${{ inputs.accept_drops && '--accept-drops' || '' }}
+
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Hand over the bundle
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: content
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: content
+          path: ${{ runner.temp }}/content
+
+      - name: Push to the content branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          status=0
+          git ls-remote --exit-code --heads origin content > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch --quiet --depth 1 origin content
+            git switch --quiet --create content FETCH_HEAD
+          elif [ "$status" -eq 2 ]; then
+            git switch --quiet --orphan content
+          else
+            exit "$status"
+          fi
+          cp -r "$RUNNER_TEMP/content/." .
+          git add v1
+          git commit --quiet --message "Content from AdobeDocs/VIPMP@$COMMIT"
+          git push origin content
+        env:
+          COMMIT: ${{ needs.build.outputs.commit }}
+
+  report-failure:
+    needs: [build, publish]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: build-log
+
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'Content publishing is failing';
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
+            });
+            if (open.some((issue) => issue.title === title)) return;
+            const log = fs.existsSync('build.log')
+              ? fs.readFileSync('build.log', 'utf8').slice(-8000)
+              : 'The build did not produce a log.';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.create({
+              ...context.repo,
+              title,
+              body: `Nothing was published, so users keep the last good content.\n\n[Failed run](${run})\n\n\`\`\`\n${log}\n\`\`\`\n\nSee "The content bundle" in CONTRIBUTING.md.`,
+            });
