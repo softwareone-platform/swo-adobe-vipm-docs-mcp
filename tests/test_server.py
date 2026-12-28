@@ -80,9 +80,6 @@ async def test_every_tool_is_read_only_and_described():
             {"endpoint": "POST /v3/customers", "language": "python"},
             "'resellerId'",
         ),
-        ("get_vipmp_tips", {"topic": "customer_lifecycle"}, "globalSalesEnabled"),
-        ("get_vipmp_tips", {"topic": "3YC"}, "Topics with tips: Customer lifecycle"),
-        ("list_vipmp_tip_topics", {}, "- Customer lifecycle"),
         ("vipmp_server_info", {}, "Adobe commit"),
     ],
 )

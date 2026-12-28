@@ -76,8 +76,6 @@ Run `pipx upgrade vipmp-docs-mcp` now and then for new features. The documentati
 | `list_vipmp_releases(since?, section?, query?, limit?)` | Release notes: `production`, `sandbox` or `upcoming` |
 | `validate_vipmp_request(endpoint, body_json)` | Checks a request body, including nested objects |
 | `generate_vipmp_request(endpoint, body_json?, language?)` | Writes the call in curl, PowerShell, Python or C# |
-| `get_vipmp_tips(topic)` | SoftwareOne's own tips, which Adobe's docs don't cover |
-| `list_vipmp_tip_topics()` | Lists the topics that have tips |
 | `vipmp_server_info()` | Server version, and how current the docs are |
 
 `area` is `api`, `sandbox`, `bridge` or `ai-kit`.
@@ -113,12 +111,13 @@ The downloaded content and the log file (`server.log`) are in:
 ## Upgrading from 0.18 or earlier
 
 - These tools are gone, because there is no longer a page cache, sitemap or local index to manage: `warm cache`, `cache stats`, `cache clear`, `refresh sitemap` and `rebuild index`.
+- The SoftwareOne tips tools are gone. Almost all of their topics were never written.
 - `list_vipmp_releases` calls the main stream `production` instead of `api_changes`, and `earlier` is gone.
 - The Claude Desktop extension (`.mcpb`) is no longer published. Use one of the installs above.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). SoftwareOne's tips are in [`tips.md`](src/vipmp_docs_mcp/content/tips.md); every `##` heading with content becomes a topic.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

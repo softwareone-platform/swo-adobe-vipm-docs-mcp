@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-28
+
 The server now works from Adobe's own Markdown source instead of scraping the website,
 which was losing most tables. It has 123 numeric error codes instead of 14, 39 endpoints
 instead of 16, complete page text, all current release notes, and the sandbox, Bridge and
@@ -25,7 +27,6 @@ AI Kit pages.
 - `get_vipmp_schema` and `list_vipmp_error_codes` return a short list when called without
   a filter.
 - Failed calls are marked as errors, and results are no longer sent twice.
-- Tips and walkthroughs only offer topics that have tips written.
 
 ### Fixed
 - Search ranked long pages first once the cache was warm, so "create order" missed the
@@ -41,6 +42,7 @@ AI Kit pages.
 ### Removed
 - `warm_vipmp_cache`, `vipmp_cache_stats`, `vipmp_cache_clear`, `refresh_vipmp_sitemap` and
   `rebuild_vipmp_index`. There is nothing left for them to manage.
+- `get_vipmp_tips` and `list_vipmp_tip_topics`. Only one of the six topics was ever written.
 - `VIPMP_DISABLE_REMOTE_INDEX`, replaced by `VIPMP_DISABLE_CONTENT_UPDATES`.
 - The Claude Desktop extension (`.mcpb`). Install with `uvx` or `pipx`.
 

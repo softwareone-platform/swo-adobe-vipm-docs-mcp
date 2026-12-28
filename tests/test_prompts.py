@@ -39,11 +39,3 @@ async def test_prompts_have_no_unfilled_braces(catalogue):
     result = [name for name, text in rendered.items() if "{{" in text or "}}" in text]
 
     assert result == []
-
-
-async def test_walkthroughs_offer_tips_only_where_there_are_some(catalogue):
-    _, rendered = catalogue
-
-    result = {name for name, text in rendered.items() if "SoftwareOne operational tips on" in text}
-
-    assert result == {"learn_customer_lifecycle"}

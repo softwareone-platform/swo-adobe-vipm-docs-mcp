@@ -22,7 +22,6 @@ from .catalog import (
 )
 from .logging_config import LOG_FILE, configure_logging, get_logger
 from .prompts import register_prompts
-from .tips import get_tip_section, list_tip_topics
 from .validator import Issue, Level, RequestValidator, parse_body
 
 log = get_logger("server")
@@ -430,30 +429,6 @@ def generate_vipmp_request(
     notes.append("The sandbox base URL is `https://partnersandbox-stage.adobe.io`.")
     fence = {"curl": "bash"}.get(language, language)
     return f"```{fence}\n{code}\n```\n\n" + "\n".join(f"- {note}" for note in notes)
-
-
-@_tool("Get VIPMP tips for a topic")
-def get_vipmp_tips(topic: str) -> str:
-    """
-    Return SoftwareOne's own tips on a topic: commercial rules and gotchas that Adobe's
-    docs don't cover.
-
-    Args:
-        topic: One of the topics from `list_vipmp_tip_topics`. Case and punctuation don't
-            matter.
-    """
-    body = get_tip_section(topic)
-    if body:
-        return f"# SoftwareOne tips: {topic}\n\n{body}"
-    topics = ", ".join(list_tip_topics()) or "none yet"
-    return f"There are no SoftwareOne tips on '{topic}'. Topics with tips: {topics}."
-
-
-@_tool("List VIPMP tip topics")
-def list_vipmp_tip_topics() -> str:
-    """List the topics that have SoftwareOne tips, for `get_vipmp_tips`."""
-    topics = list_tip_topics()
-    return "\n".join(f"- {topic}" for topic in topics) or "There are no tips yet."
 
 
 @_tool("VIPMP server info")

@@ -11,10 +11,7 @@ as the user's next message.
 
 The training-curriculum walkthroughs (``learn_*``) ground every claim in
 Adobe's docs only — the user-visible promise is that a walkthrough
-is citable against the official API reference. SoftwareOne-specific
-operational tips live in a separate surface (``get_vipmp_tips`` tool),
-fetched explicitly when a user asks. Each walkthrough closes with a
-signpost pointing at that tool so learners discover it.
+is citable against the official API reference.
 """
 
 from __future__ import annotations
@@ -23,35 +20,13 @@ from typing import Literal
 
 from mcp.server.mcpserver import MCPServer
 
-from .tips import get_tip_section
-
-# Shared pieces for the training-curriculum walkthroughs. Centralising
-# these means every ``learn_*`` prompt makes the same promise (Adobe
-# docs are the sole source) and the same signpost (tips live in a
-# separate tool), without repeating seven near-identical paragraphs.
-
+# Shared by the ``learn_*`` walkthroughs, so each makes the same promise.
 _ADOBE_SOLE_SOURCE_DIRECTIVE = (
     "Ground every claim in the Adobe docs you've fetched during this "
     "walkthrough. If Adobe's docs are silent on a point, say so plainly "
     "— don't fill gaps from prior knowledge. A learner should be able "
     "to cite anything you teach back to the official reference."
 )
-
-
-def _tips_signpost(topic: str) -> str:
-    """Closing line for every walkthrough — surfaces the tips tool so
-    learners discover SWO-specific context without it being forced into
-    the Adobe-sourced walkthrough itself. Empty while a topic has no tips."""
-    if not get_tip_section(topic):
-        return ""
-    return (
-        f"After the walkthrough, close with one sentence: "
-        f'*"For SoftwareOne operational tips on this topic, ask me for '
-        f"'{topic} tips' — they cover commercial rules, gotchas, and "
-        f"field-experience notes that Adobe's docs don't.\"* "
-        f"This is how learners find tips content without it polluting "
-        f"the Adobe-grounded walkthrough."
-    )
 
 
 def register_prompts(mcp: MCPServer) -> None:
@@ -323,16 +298,7 @@ Quote the docs directly when stating rules — don't paraphrase limits.
     # ----------------------------------------------------------------
     # Training curriculum — onboarding router + six concept walkthroughs.
     #
-    # Every walkthrough grounds its teaching in Adobe's docs. SWO-
-    # specific operational tips live in a separate tool — `get_vipmp_tips`
-    # — and walkthroughs close by signposting that tool. This split
-    # emerged after several attempts to weave SWO-contributed content
-    # INTO walkthrough prompts: LLMs consistently treated injected prose
-    # as ambient context and wrote around it. Separating by user intent
-    # (walkthrough = Adobe content I can cite; tips = SWO tribal
-    # knowledge) matches how real learners ask questions, and lets the
-    # LLM's natural pedagogy produce strong Adobe-grounded walkthroughs
-    # without fighting it.
+    # Every walkthrough grounds its teaching in Adobe's docs.
     # ----------------------------------------------------------------
 
     @mcp.prompt()
@@ -365,12 +331,6 @@ teaches one area, grounded in Adobe's docs:
 5. `learn_returns_and_refunds` — windows, rules, API sequence
 6. `learn_auth_and_sandbox` — IMS, credentials, safe testing
 
-There's also a separate tips surface for SoftwareOne-specific operational
-context that Adobe's docs don't cover — commercial rules, gotchas,
-field-experience notes. Reach it via `get_vipmp_tips("<topic>")`, or by
-asking me for "tips on X" once you're past the basics. Tips complement
-the walkthroughs; they don't replace them.
-
 Please:
 
 1. Based on my goal (above), suggest the **best starting walkthrough**
@@ -387,7 +347,7 @@ Please:
 
 Be patient and concrete. Prefer examples to abstractions. If I ask
 something the docs don't cover cleanly, say so plainly rather than
-guessing — and point me at `get_vipmp_tips` if SWO might have context.
+guessing.
 """
 
     @mcp.prompt()
@@ -425,8 +385,6 @@ that depend on it, so don't shy away from either angle.
    one-way transitions.
 6. End with two short "check my understanding" questions — not a
    quiz, just enough to surface gaps.
-
-{_tips_signpost("customer lifecycle")}
 """
 
     @mcp.prompt()
@@ -461,13 +419,11 @@ one successfully. Tech + business context both welcome.
    for a reference example) and annotate each field with why it
    matters.
 5. Error handling: `list_vipmp_error_codes` with `query="POST /v3/customers/{{customer-id}}/orders"` —
-   group by "fixable by the partner" vs "requires Adobe / SWO
+   group by "fixable by the partner" vs "requires Adobe
    intervention."
 6. End with one scenario-based question: "given customer X with
    state Y and target Z, walk me through what you'd do." Use it to
    check the learner mapped business → API correctly.
-
-{_tips_signpost("ordering flow")}
 """
 
     @mcp.prompt()
@@ -507,8 +463,6 @@ and how a partner enrolls a customer through the API.
    what's the year-1 vs year-3 pricing picture.
 
 Quote documented limits verbatim — don't paraphrase numbers.
-
-{_tips_signpost("3YC")}
 """
 
     @mcp.prompt()
@@ -554,8 +508,6 @@ and the API surface underneath all of it.
 7. End with: "walk me through what the API calls look like if a
    customer wants to add 5 more seats to an active subscription 3
    months in." Let the learner attempt it.
-
-{_tips_signpost("subscriptions and renewals")}
 """
 
     @mcp.prompt()
@@ -601,8 +553,6 @@ refunded) and the API sequence that implements them.
 
 If Adobe's docs are thin on refund mechanics (they often are — it's
 partly a commercial process, not an API one), say so explicitly.
-
-{_tips_signpost("returns and refunds")}
 """
 
     @mcp.prompt()
@@ -645,6 +595,4 @@ without accidentally touching production data.
 6. End with: "describe the minimum you need in place — credentials,
    env vars, code — to call one endpoint against sandbox." Let the
    learner list it; correct as needed.
-
-{_tips_signpost("auth and sandbox")}
 """

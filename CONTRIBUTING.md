@@ -46,7 +46,6 @@ src/vipmp_docs_mcp/
 ├── validator.py       # Checks request bodies
 ├── codegen.py         # Writes request code
 ├── prompts.py         # The prompts
-├── tips.py            # Reads content/tips.md
 ├── logging_config.py  # Log file and cache directory
 ├── bundle/            # Loads, updates and searches the content
 └── data/              # The content shipped with the package
