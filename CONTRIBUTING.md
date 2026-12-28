@@ -28,49 +28,44 @@ Requires **Python 3.12+**.
 ruff check src/ builder/ tests/ scripts/ examples/
 ruff format src/ builder/ tests/ scripts/ examples/
 
-# Fast unit tests (mocked httpx, no network)
-pytest -v
+# Tests (no network)
+pytest
 
-# Coverage
-pytest --cov=vipmp_docs_mcp --cov-report=term-missing
-
-# End-to-end smoke test (spawns the server, talks over real MCP stdio)
+# End-to-end: starts the installed server over stdio
 python scripts/smoke_test.py
 ```
 
-All of these run in CI on every PR. Keep them green.
+CI runs all of these on every PR.
 
-## What the code is organized around
+## How the code is organised
 
 ```
 src/vipmp_docs_mcp/
-├── server.py             # MCPServer entry point — tool/prompt registration
-├── fetcher.py            # HTTP client (retries + trailing-slash fallback)
-├── cache.py              # Disk cache with TTL + ETag
-├── sitemap.py            # Hand-curated fallback sitemap
-├── autositemap.py        # Fetches Adobe's /sitemap.xml, builds entries
-├── html_cleaner.py       # HTML → Markdown-ish text
-├── search.py             # Scoring, section/paragraph truncation
-├── extractors.py         # div.table parsers: endpoints, errors, schemas, code
-├── releases.py           # Release-notes parser (dated + section-aware)
-├── index.py              # IndexSnapshot: ties extractors + releases together
-├── prompts.py            # MCP prompts
-├── logging_config.py     # Rotating file logger
-└── data/index.json       # Shipped baseline index, refreshed daily by GHA
+├── server.py          # The tools
+├── catalog.py         # Lookups: pages, endpoints, errors, samples
+├── validator.py       # Checks request bodies
+├── codegen.py         # Writes request code
+├── prompts.py         # The prompts
+├── tips.py            # Reads content/tips.md
+├── logging_config.py  # Log file and cache directory
+├── bundle/            # Loads, updates and searches the content
+└── data/              # The content shipped with the package
+builder/               # Turns Adobe's docs into that content, in CI
 ```
-
-Tests live in `tests/` with synthetic HTML fixtures in `tests/conftest.py`.
 
 ## The content bundle
 
-The server is moving from scraping developer.adobe.com to a bundle built from Adobe's
-Markdown source. Both exist until the tools have moved over.
+Everything the server knows comes from one file, built in CI from Adobe's Markdown.
+Parsing stays out of the server so that a parser fix reaches everyone at once, rather
+than only those who upgrade.
 
 ```
 builder/vipmp_content_builder/   # Runs in CI only; not part of the package
 ├── markdown.py                  # Sections, tables, link rewriting
 ├── endpoints.py                 # Operations, and which page documents each
 ├── tables.py                    # Error codes, fields, statuses, validation rules
+├── operations.py                # Which endpoint an error table means
+├── examples.py                  # Sample request bodies
 ├── releases.py                  # Release notes
 ├── checks.py                    # What stops a bundle being published
 └── build.py                     # Ties them together
@@ -103,34 +98,17 @@ publish the newer content again.
 Anything else needs a new `FORMAT_VERSION`, which publishes to a new directory and
 leaves installed servers on the old one.
 
-**Before a release**, refresh the copy shipped in the package, which is used offline and
-on first run: copy `v1/content.json` from the `content` branch to
-`src/vipmp_docs_mcp/data/content-v1.json`.
+`data/index.json` is the old index. Releases up to 0.18 fetch it from `main`, so it stays
+there unchanged, but it isn't part of the package.
 
-## Adding a new tool
+## Adding a tool or prompt
 
-1. Add the function to `src/vipmp_docs_mcp/server.py` with the `@mcp.tool(...)` decorator.
-2. Always set `title` and `annotations=ToolAnnotations(...)` — see existing tools for the pattern.
-3. **Declare the tool in `manifest.json`'s `tools` array** (name + one-line description). This is what MCP clients that read the bundle metadata — Claude Desktop among them — display, so a tool missing here is invisible to those users even though the server serves it. `tests/test_manifest.py` fails if you skip this.
-4. Add an assertion to `scripts/smoke_test.py` that exercises the tool. You do **not** need to register the name there — the expected set is derived from `manifest.json`.
-5. Add at least one unit test in `tests/`.
-6. Update `README.md`'s tools table.
-
-## Adding a new extractor
-
-1. Put the parser in `src/vipmp_docs_mcp/extractors.py` (or `releases.py` for date-structured content).
-2. Add it to `IndexSnapshot` in `index.py` and populate it in `build_index()`.
-3. Bump `INDEX_SCHEMA_VERSION` if the on-disk shape changes.
-4. Add a synthetic HTML fixture to `tests/conftest.py` and cover the happy path + at least one edge case.
-5. Test locally: `python -m vipmp_docs_mcp.index.build_index` (or use the MCP tool `rebuild_vipmp_index` via a client).
-
-## Adding a new prompt
-
-1. Add a function with `@mcp.prompt()` in `src/vipmp_docs_mcp/prompts.py`.
-2. Be explicit about which tools Claude should chain — prompts are only as good as their tool hints.
-3. Avoid gaps in numbered steps (the smoke test checks for this).
-4. Add the prompt name to `EXPECTED_PROMPTS` in `scripts/smoke_test.py`. Prompts are registered dynamically, so unlike tools there's no manifest declaration to derive the set from.
-5. Add a smoke-test assertion that the prompt renders correctly.
+1. Add the tool to `server.py` with `@_tool("Title")`. Raise `ToolError` for failures, so
+   clients see them as errors.
+2. Add cases to `tests/test_server.py`, and a row to the table in `README.md`.
+   `tests/test_readme.py` fails if the two disagree.
+3. For a prompt, use `@mcp.prompt()` in `prompts.py`. `tests/test_prompts.py` checks that
+   every tool it names exists.
 
 ## Commit style
 
@@ -140,91 +118,21 @@ on first run: copy `v1/content.json` from the `content` branch to
 
 ## Releases
 
-**Pushing a `v*` tag is what releases.** Everything after the tag is automated —
-you never build, upload, or create a release by hand.
+Documentation updates need no release; see above. For code changes:
 
-There are two ways a tag gets created.
+1. In a PR, set `version` in `pyproject.toml` and move the `Unreleased` entries in
+   `CHANGELOG.md` under the new version.
+2. After merging, tag that commit:
 
-### Automated: minor releases from bot PRs
-
-When a PR whose branch is prefixed `bot/` merges into `main` (today that's only
-`bot/refresh-index`, from [`refresh-index.yml`](.github/workflows/refresh-index.yml)),
-[`auto-version-bump.yml`](.github/workflows/auto-version-bump.yml) takes over:
-
-1. Bumps the **minor** version in `pyproject.toml` + `manifest.json`.
-2. Commits straight to `main` (admin PAT, bypassing the PR ruleset).
-3. Waits for CI to pass on that commit.
-4. Tags `vX.(Y+1).0` — **only** if CI passed.
-
-No human action needed. If CI fails, the version bump still lands on `main` but
-nothing is tagged or published; a maintainer investigates and tags manually.
-
-### Manual: patch releases and everything else
-
-The automation only ever produces **minor** bumps, so a patch release — like
-0.13.1 — needs a hand-pushed tag.
-
-1. **Refresh dev dependencies** so local matches CI:
-   ```bash
-   pip install -e ".[dev]" --upgrade
-   ```
-   Lint rules evolve with ruff versions. Without this step, your local
-   pre-tag check can pass under an older rule set while CI fails under
-   the latest — which is how we ended up hotfixing v0.4.1.
-
-2. **Full pre-tag check:**
-   ```bash
-   ruff check src/ builder/ tests/ scripts/ examples/
-   ruff format --check src/ builder/ tests/ scripts/ examples/
-   pytest --cov=vipmp_docs_mcp --cov-report=term
-   python scripts/smoke_test.py
-   ```
-   All must pass. If smoke fails, it usually means a tool broke or a prompt
-   rendered malformed — CI won't catch those because it doesn't run the smoke
-   test (it requires network).
-
-3. Bump `version` in **both** `pyproject.toml` and `manifest.json` — they must
-   match, and `tests/test_manifest.py` fails if they drift. Do **not** touch
-   `__version__` in `src/vipmp_docs_mcp/__init__.py`; it is derived from the
-   installed package metadata and needs no manual edit.
-
-4. Move the `## [Unreleased]` entries in `CHANGELOG.md` under a new
-   `## [X.Y.Z] — YYYY-MM-DD` heading. Add the comparison link at the bottom.
-
-5. **Open a PR and merge it.** `main` requires changes to go through a PR, so
-   the version bump can't be pushed directly.
-
-6. Tag the merge commit on `main` and push the tag:
    ```bash
    git checkout main && git pull
-   git tag -a vX.Y.Z -m "vX.Y.Z — short summary"
+   git tag -a vX.Y.Z -m "vX.Y.Z"
    git push origin vX.Y.Z
    ```
 
-### What the tag triggers
-
-Both publish workflows re-verify CI succeeded on the tagged commit before doing
-anything, so a hand-pushed tag gets the same protection as an automated one.
-
-| Workflow | Does |
-|---|---|
-| [`publish-pypi.yml`](.github/workflows/publish-pypi.yml) | Checks the tag matches `pyproject.toml`'s version, builds sdist + wheel, asserts the wheel contains `data/index.json`, publishes to PyPI via OIDC Trusted Publishing (no token or password anywhere) |
-| [`publish-mcpb.yml`](.github/workflows/publish-mcpb.yml) | Packs `vipmp-docs-mcp-X.Y.Z.mcpb`, uploads it as a run artifact, then **creates the GitHub Release** (if the tag doesn't have one) and attaches the bundle |
-
-A version/tag mismatch fails the PyPI job rather than publishing something
-mislabelled.
-
-### Release notes
-
-The Release is created with an **empty body** — nothing generates notes. Add them
-afterwards if the release warrants it:
-
-```bash
-gh release edit vX.Y.Z --notes "..."
-```
-
-Reference the changelog entry and include the `uvx` install snippet pinned to
-`@vX.Y.Z`.
+[`publish-pypi.yml`](.github/workflows/publish-pypi.yml) then waits for CI, puts the latest
+published content in the package, tests the wheel, publishes it to PyPI and creates the
+GitHub Release.
 
 ## Dependency updates
 
@@ -254,9 +162,8 @@ Add the new package to both the group's `patterns` and the runtime group's
 
 Two things to know when reviewing the PRs:
 
-- **A Dependabot merge does not cut a release.** `auto-version-bump.yml` only
-  fires for branches prefixed `bot/`, and Dependabot uses `dependabot/…`. If a
-  dependency bump should ship, tag it manually (see Releases above).
+- **A Dependabot merge does not cut a release.** If a dependency bump should ship, tag
+  it (see Releases above).
 - **`ruff` is capped below the next minor** (`>=0.15.0,<0.17`) because lint
   rules change between minors. Dependabot *will* propose widening that ceiling
   when a new minor lands — it raises the cap rather than leaving ruff alone —
@@ -284,24 +191,16 @@ options are committing `uv.lock` (reverses a deliberate decision — see
 defensible choice for a published library; just don't mistake silence for
 "everything is current".
 
-**Actions are watched for major bumps only.** They're pinned to floating major
-tags (`@v7`), so upstream patch releases arrive silently as the tag moves and
-generate no PR. You get a PR when `v8` ships. That's exactly why the Node 20
-deprecation went unnoticed until it surfaced as a workflow warning.
-
-**`pypa/gh-action-pypi-publish` is not tracked at all.** It's pinned to
-`@release/v1` — a branch, not a version tag — so there's no version for
-Dependabot to compare and it's excluded from the run. That ref is what PyPA
-recommends, so security fixes to the publishing action land automatically, which
-is what you want for the step holding the OIDC publishing rights. The trade-off
-is no visibility: it can change under you without a PR.
+**Actions that publish are pinned to commits**, with the version in a comment, because
+they handle write access to this repository or to PyPI. Dependabot updates both. The
+other workflows use major tags such as `@v7`, so patch releases arrive without a PR.
 
 Dependabot **security** alerts are separate from all of this and still apply
 across every dependency regardless of how it's declared.
 
 ## Reporting security issues
 
-Please don't open a public issue for security-sensitive bugs. Email the maintainers directly (see repo settings → Security).
+Please don't open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Code of Conduct
 

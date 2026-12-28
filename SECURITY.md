@@ -49,8 +49,8 @@ That shape determines what counts as a vulnerability here.
 
 ### In scope
 
-- Any outbound request to a host other than `developer.adobe.com` (documentation
-  fetches) or `raw.githubusercontent.com` (the optional remote index).
+- Any outbound request to a host other than `raw.githubusercontent.com` (content
+  updates, which `VIPMP_DISABLE_CONTENT_UPDATES=1` turns off).
 - Any filesystem read or write outside the documented cache directory, including
   path traversal via a tool argument.
 - Arbitrary code execution, deserialisation flaws, or dependency confusion.
@@ -67,16 +67,10 @@ The following are intended behaviour rather than defects:
   operator's own model. There is no trust boundary between the two, and a
   template that omitted its arguments would have no function. These are prompts
   rather than tools, so they are not returned by `tools/list`.
-- **Outbound HTTP to `developer.adobe.com`.** Tools that may fetch on a cache
-  miss are declared `openWorldHint=True` for this reason. Response latency
-  therefore varies with cache state, which can resemble a timing side channel.
-  It does not indicate a request to any other host: the base URL is a module
-  constant in `fetcher.py` with no environment, configuration, or parameter
-  override.
-- **Documentation content influencing the model.** Page text is fetched from
-  Adobe and returned to the caller's LLM. Trusting Adobe's documentation site is
-  inherent to what this server does. A compromise of that site would be a real
-  risk, but it is not something this project can fix.
+- **Documentation content influencing the model.** The content comes from Adobe's
+  `AdobeDocs/VIPMP` repository and is returned to the caller's LLM. Automated checks
+  catch broken content, not malicious wording. Trusting Adobe's documentation is
+  inherent to what this server does.
 - **Denial of service against the local process.** The operator controls their
   own client and can restart it.
 
@@ -87,8 +81,6 @@ server as it is used today, not a refusal to look again.
 ## A note on automated scanners
 
 Scanner output is a reasonable starting point and is welcome. Because this
-server is an unusual shape, two patterns tend to produce findings that do not
-hold up: reading `prompts/list` as though the entries were tools, and inferring
-SSRF from response timing when the server has a documented upstream it is
-expected to fetch from. Checking a finding against the source before reporting
-saves time on both sides.
+server is an unusual shape, one pattern tends to produce findings that do not hold
+up: reading `prompts/list` as though the entries were tools. Checking a finding
+against the source before reporting saves time on both sides.

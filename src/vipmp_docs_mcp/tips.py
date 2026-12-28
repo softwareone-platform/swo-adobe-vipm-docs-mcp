@@ -22,9 +22,8 @@ Design notes:
   interchangeably.
 - Missing sections return ``None`` rather than raising — callers handle
   "no tips yet for that topic" gracefully.
-- TODO-only sections are returned verbatim. We deliberately don't try
-  to detect "this is just a stub"; the stub text itself signals to the
-  assistant (and the user) that content is still being written.
+- Italic TODO notes for contributors are left out, and a section holding
+  nothing else counts as missing, so users are never offered an empty topic.
 """
 
 from __future__ import annotations
@@ -35,6 +34,9 @@ from pathlib import Path
 from .logging_config import get_logger
 
 log = get_logger("tips")
+
+# Sections of the file that explain it to contributors.
+_ABOUT_THE_FILE = {"How this file is used", "How to contribute"}
 
 TIPS_PATH = Path(__file__).parent / "content" / "tips.md"
 
@@ -94,20 +96,30 @@ def get_tip_section(heading: str) -> str | None:
 
     # Trim leading/trailing blank lines so callers can slot the body
     # into responses without extra whitespace.
-    body = "\n".join(captured).strip("\n")
+    body = _without_todos("\n".join(captured))
     return body if body else None
+
+
+def _without_todos(body: str) -> str:
+    """Drop the italic "TODO" paragraph at the end of a section, and the list below it."""
+    return (
+        re.split(r"^_[^_\n]*TODO", body, maxsplit=1, flags=re.MULTILINE)[0]
+        .rstrip("\n- ")
+        .lstrip("\n")
+    )
 
 
 def list_tip_topics() -> list[str]:
     """
-    Return the H2 topic headings available in the tips file, in file
-    order. Empty list if the file is missing.
+    Return the H2 topics that have tips written, in file order. Empty list
+    if the file is missing.
     """
     text = load_tips()
     if text is None:
         return []
     topics: list[str] = []
     for line in text.splitlines():
-        if line.startswith("## "):
-            topics.append(line[3:].strip())
+        topic = line[3:].strip() if line.startswith("## ") else ""
+        if topic and topic not in _ABOUT_THE_FILE and get_tip_section(topic):
+            topics.append(topic)
     return topics

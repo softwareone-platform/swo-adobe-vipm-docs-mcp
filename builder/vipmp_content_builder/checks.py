@@ -14,6 +14,7 @@ MINIMUM_COUNTS = {
     "status_codes": 10,
     "validation_rules": 3,
     "releases": 30,
+    "request_examples": 15,
 }
 MAXIMUM_DROP = 0.1
 

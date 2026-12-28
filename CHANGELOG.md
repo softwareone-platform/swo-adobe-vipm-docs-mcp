@@ -7,15 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The server now works from Adobe's own Markdown source instead of scraping the website,
+which was losing most tables. It has 123 numeric error codes instead of 14, 39 endpoints
+instead of 16, complete page text, all current release notes, and the sandbox, Bridge and
+AI Kit pages.
+
 ### Added
-- **A content bundle built from Adobe's own Markdown** (`AdobeDocs/VIPMP`), for the
-  tools to move to in the next change. Nothing reads it yet, so tool output is
-  unchanged. Compared with scraping the site, it has 123 numeric error codes instead
-  of 14, 39 endpoints instead of 16, every table in the page text, and the sandbox,
-  Bridge and AI Kit pages.
-- `publish-content.yml` checks Adobe's repository hourly and publishes the bundle to
-  the `content` branch when the content changes. A failed check publishes nothing
-  and opens an issue.
+- Documentation updates reach every install within a couple of hours, without a release.
+- `validate_vipmp_request` covers every write endpoint for which Adobe publishes a sample,
+  and checks nested objects.
+- `search_vipmp_docs`, `list_vipmp_docs`: `area`. `get_vipmp_page`: `section`.
+  `list_vipmp_releases`: `query`.
+
+### Changed
+- `list_vipmp_releases` calls the main stream `production`, not `api_changes`. The
+  `earlier` stream is gone; those entries now have dates.
+- `get_vipmp_schema` and `list_vipmp_error_codes` return a short list when called without
+  a filter.
+- Failed calls are marked as errors, and results are no longer sent twice.
+- Tips and walkthroughs only offer topics that have tips written.
+
+### Fixed
+- Search ranked long pages first once the cache was warm, so "create order" missed the
+  create order page.
+- `validate_vipmp_request` passed an empty body, and rejected every last name and postal
+  code.
+- Generated curl and PowerShell sent the literal text `${VIPMP_ACCESS_TOKEN}`, Python used
+  `true` and `null`, and C# sent an empty body.
+- `describe_vipmp_endpoint` showed other endpoints' errors, and marked updating a
+  subscription as deprecated.
+- Being offline no longer slows down every call.
+
+### Removed
+- `warm_vipmp_cache`, `vipmp_cache_stats`, `vipmp_cache_clear`, `refresh_vipmp_sitemap` and
+  `rebuild_vipmp_index`. There is nothing left for them to manage.
+- `VIPMP_DISABLE_REMOTE_INDEX`, replaced by `VIPMP_DISABLE_CONTENT_UPDATES`.
+- The Claude Desktop extension (`.mcpb`). Install with `uvx` or `pipx`.
 
 ## [0.14.0] — 2026-07-29
 

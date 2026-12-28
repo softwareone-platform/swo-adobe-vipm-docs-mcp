@@ -12,11 +12,15 @@ from vipmp_docs_mcp.bundle.models import (
 
 from .endpoints import canonical_path
 from .markdown import Section, Table
+from .operations import resolve_operations
 
 _CODE_VALUE = re.compile(r"\b\d{4}\b|\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b")
 _PARENT_CODE = re.compile(r"^(\d{4})\b")
-_OPERATION = re.compile(r"^(GET|POST|PATCH|PUT|DELETE)\s*(/?v\d/\S+)$")
+_OPERATION = re.compile(r"\b(GET|POST|PATCH|PUT|DELETE)\s*(/?v3/\S+)")
 _READ_ONLY = re.compile(r"\s*\(\s*read[ -]?only\s*\)\s*", re.IGNORECASE)
+
+# "Required for returns" and the like depend on the request, so they don't count.
+_ALWAYS_REQUIRED = re.compile(r"required\b(?!\s+(?:for|if|in|only|when)\b)", re.IGNORECASE)
 
 _NAME = (
     "property",
@@ -99,7 +103,7 @@ def error_codes(page: str, section: Section) -> list[ErrorCode]:
                     section=section.headings,
                     parent_code=parent.group(1) if parent and not code.isdigit() else "",
                     operations=_cell(table, row, *_OPERATIONS),
-                    endpoint=_operation(_cell(table, row, "endpoint")),
+                    endpoints=_endpoints(table, row),
                     http_status=_cell(table, row, *_HTTP_STATUS),
                     response=_cell(table, row, "error response"),
                     resolution="\n".join(filter(None, details)),
@@ -194,15 +198,18 @@ def _required(flag: str, qualifiers: str, description: str) -> bool | None:
         return False
     if "optional" in qualifiers:
         return False
-    if "required" in qualifiers or description.lower().startswith("required"):
+    if "required" in qualifiers or _ALWAYS_REQUIRED.match(description):
         return True
     return None
 
 
-def _operation(endpoint: str) -> str:
-    """Normalise ``METHOD /path``, leaving anything else as documented."""
-    match = _OPERATION.match(endpoint)
-    return f"{match.group(1)} {canonical_path(match.group(2))}" if match else endpoint
+def _endpoints(table: Table, row: list[str]) -> list[str]:
+    """Return the operations an error applies to, however the table expresses them."""
+    explicit = [
+        f"{method} {canonical_path(path)}"
+        for method, path in _OPERATION.findall(_cell(table, row, "endpoint"))
+    ]
+    return explicit or resolve_operations(_cell(table, row, *_OPERATIONS))
 
 
 def _unescape_java(pattern: str) -> str:

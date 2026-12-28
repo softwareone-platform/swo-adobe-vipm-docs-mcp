@@ -35,8 +35,8 @@ def test_reads_the_endpoint_error_table():
 
     result = tables.error_codes("/p", section)[0]
 
-    assert (result.endpoint, result.message, result.response) == (
-        "POST /v3/customers/{customer-id}",
+    assert (result.endpoints, result.message, result.response) == (
+        ["POST /v3/customers/{customer-id}"],
         "Coterm date too far",
         "400 BAD REQUEST",
     )
@@ -45,7 +45,7 @@ def test_reads_the_endpoint_error_table():
 def test_links_reason_codes_to_their_parent():
     section = table(
         ("REASON_CODE", "Description", "Action required"),
-        ("LINE_ITEM_OFFER_ID_EXPIRED", "Offer expired", "Use another offer"),
+        ("INELIGIBLE_MARKET_SEGMENT", "Offer expired", "Use another offer"),
         heading="## 2129 Ineligible Purchase REASON_CODE List",
     )
 
@@ -94,12 +94,16 @@ def test_reads_every_required_column(header, answer, expected):
     assert result.required is expected
 
 
-def test_reads_required_from_header_descriptions():
-    section = table(("Parameter", "Description"), ("Accept", "**Required**. The type."))
+@pytest.mark.parametrize(
+    ("description", "expected"),
+    [("**Required**. The type.", True), ("Required for returns", None), ("The type", None)],
+)
+def test_reads_required_from_descriptions(description, expected):
+    section = table(("Parameter", "Description"), ("Accept", description))
 
     result = tables.field_tables("/p", section)[0].fields[0]
 
-    assert result.required is True
+    assert result.required is expected
 
 
 def test_separates_lifecycle_statuses_from_http_statuses():

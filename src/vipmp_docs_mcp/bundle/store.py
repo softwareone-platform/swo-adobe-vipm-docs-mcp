@@ -31,7 +31,7 @@ _UPDATE_ERRORS = (httpx.HTTPError, OSError, ValueError, TypeError, AttributeErro
 _TIMEOUT = httpx.Timeout(30.0, connect=5.0)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Snapshot:
     """One bundle with its search index. Replaced as a whole, never modified."""
 

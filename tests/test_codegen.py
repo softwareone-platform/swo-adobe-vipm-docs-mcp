@@ -1,140 +1,82 @@
-"""Tests for the code snippet generator."""
-
-from __future__ import annotations
-
-from unittest.mock import patch
+import json
+import shutil
+import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from vipmp_docs_mcp.codegen import (
-    SUPPORTED_LANGUAGES,
-    CodeSnippet,
-    generate_snippet,
+from vipmp_docs_mcp.codegen import LANGUAGES, environment_variables, generate
+
+PATH = "/v3/customers/{customer-id}/orders"
+BODY = {"text": 'O\'Brien "Q" $HOME `id` é\nJSON', "yes": True, "none": None, "list": [{"n": 1.5}]}
+
+
+@pytest.fixture
+def server():
+    received = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", 0))
+            received.append((self.path, dict(self.headers), json.loads(self.rfile.read(length))))
+            self.send_response(200)
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *arguments):
+            pass
+
+    listener = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=listener.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{listener.server_port}", received
+    listener.shutdown()
+    listener.server_close()
+
+
+@pytest.mark.parametrize(
+    ("language", "command"),
+    [("curl", ["bash", "-c"]), ("python", ["python", "-c"])],
 )
-from vipmp_docs_mcp.extractors import Endpoint, SchemaField, SchemaResource
-from vipmp_docs_mcp.index import IndexSnapshot
+def test_generated_code_sends_the_request(server, monkeypatch, language, command):
+    url, received = server
+    program = shutil.which(command[0])
+    for name, value in {
+        "VIPMP_BASE_URL": url,
+        "VIPMP_API_KEY": "key",
+        "VIPMP_ACCESS_TOKEN": "token",
+        "CUSTOMER_ID": "42",
+    }.items():
+        monkeypatch.setenv(name, value)
+    code = generate(language, "POST", PATH, BODY)
+
+    subprocess.run([program, *command[1:], code], check=True, capture_output=True, timeout=20)
+
+    path, headers, body = received[0]
+    lowered = {name.lower(): value for name, value in headers.items()}
+    assert (path, body) == ("/v3/customers/42/orders", BODY)
+    assert lowered["authorization"] == "Bearer token"
+    assert lowered["x-api-key"] == "key"
+    assert lowered["x-request-id"]
+    assert lowered["x-correlation-id"]
 
 
-@pytest.fixture
-def synthetic_index() -> IndexSnapshot:
-    return IndexSnapshot(
-        endpoints=[
-            Endpoint(
-                method="POST",
-                path="/v3/customers",
-                docs_path="/vipmp/docs/customer-account/create-customer-account",
-                title="Create customer account",
-            ),
-            Endpoint(
-                method="GET",
-                path="/v3/customers/{id}",
-                docs_path="/vipmp/docs/customer-account/get-customer-account",
-                title="Get customer account",
-            ),
-        ],
-        schemas=[
-            SchemaResource(
-                name="Customer",
-                level=3,
-                docs_path="/vipmp/docs/customer-account/create-customer-account",
-                fields=[
-                    SchemaField(name="resellerId", type="String", required=True, description=""),
-                    SchemaField(
-                        name="externalReferenceId", type="String", required=False, description=""
-                    ),
-                ],
-            )
-        ],
-    )
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_requests_without_a_body_send_none(language):
+    result = generate(language, "GET", PATH, None)
+
+    assert "body" not in result.replace("--data", "body").lower()
 
 
-@pytest.fixture
-def patched_index(synthetic_index):
-    with (
-        patch("vipmp_docs_mcp.codegen.get_active_index", return_value=synthetic_index),
-        patch("vipmp_docs_mcp.validator.get_active_index", return_value=synthetic_index),
-    ):
-        yield synthetic_index
+def test_lists_the_variables_to_set():
+    result = environment_variables(PATH)
+
+    assert result == ["VIPMP_BASE_URL", "VIPMP_API_KEY", "VIPMP_ACCESS_TOKEN", "CUSTOMER_ID"]
 
 
-class TestGenerateSnippet:
-    def test_unsupported_language(self, patched_index):
-        result = generate_snippet("POST /v3/customers", language="ruby")
-        assert isinstance(result, str)
-        assert "Unsupported language" in result
-
-    def test_malformed_endpoint(self, patched_index):
-        result = generate_snippet("not an endpoint", language="curl")
-        assert isinstance(result, str)
-        assert "parse" in result.lower()
-
-    @pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
-    def test_all_languages_emit_for_post(self, patched_index, lang):
-        result = generate_snippet("POST /v3/customers", language=lang)
-        assert isinstance(result, CodeSnippet)
-        assert result.language == lang
-        assert result.code
-        assert "/v3/customers" in result.code
-        assert result.notes
-
-    def test_get_endpoint_omits_body(self, patched_index):
-        result = generate_snippet("GET /v3/customers/{id}", language="python")
-        assert isinstance(result, CodeSnippet)
-        assert "body" not in result.code.lower() or "body" not in result.code
-        assert "client.get(" in result.code
-
-    def test_placeholder_body_uses_required_fields(self, patched_index):
-        result = generate_snippet("POST /v3/customers", language="python")
-        assert isinstance(result, CodeSnippet)
-        # resellerId is required → should appear in the placeholder body.
-        assert "resellerId" in result.code
-
-    def test_user_body_is_used_verbatim(self, patched_index):
-        custom_body = '{"customField": "customValue"}'
-        result = generate_snippet("POST /v3/customers", body_json=custom_body, language="python")
-        assert isinstance(result, CodeSnippet)
-        assert "customField" in result.code
-        assert "customValue" in result.code
-
-    def test_malformed_user_body_errors(self, patched_index):
-        result = generate_snippet("POST /v3/customers", body_json="{not json}", language="python")
-        assert isinstance(result, str)
-        assert "not valid JSON" in result
-
-    def test_curl_includes_method_and_headers(self, patched_index):
-        result = generate_snippet("POST /v3/customers", language="curl")
-        assert isinstance(result, CodeSnippet)
-        assert "curl -X POST" in result.code
-        assert "Authorization: Bearer" in result.code
-        assert "X-Api-Key" in result.code
-        assert "Content-Type: application/json" in result.code
-
-    def test_curl_body_with_apostrophe_is_safe(self, patched_index):
-        # Single quotes in JSON string values used to break the snippet
-        # because the body was wrapped in `-d '...'`. The heredoc form
-        # passes the bytes verbatim.
-        body = '{"name": "O\'Brien"}'
-        result = generate_snippet("POST /v3/customers", body_json=body, language="curl")
-        assert isinstance(result, CodeSnippet)
-        assert "<<'JSON'" in result.code
-        assert "\nJSON" in result.code
-        assert "O'Brien" in result.code
-        # The fragile `-d '...'` form must not appear.
-        assert " -d '" not in result.code
-
-    def test_powershell_includes_invoke(self, patched_index):
-        result = generate_snippet("POST /v3/customers", language="powershell")
-        assert isinstance(result, CodeSnippet)
-        assert "Invoke-RestMethod" in result.code
-        assert "-Method POST" in result.code
-
-    def test_csharp_uses_correct_verb(self, patched_index):
-        result = generate_snippet("POST /v3/customers", language="csharp")
-        assert isinstance(result, CodeSnippet)
-        assert "PostAsJsonAsync" in result.code
-
-    def test_notes_reference_docs_path(self, patched_index):
-        result = generate_snippet("POST /v3/customers", language="curl")
-        assert isinstance(result, CodeSnippet)
-        note_text = " ".join(result.notes)
-        assert "customer-account" in note_text
+@pytest.mark.parametrize("path", ['/v3/"; id; "', "/v3/$(id)", "/v3/`id`", "/v3/a b", "/v3/a\nb"])
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_rejects_paths_that_could_inject_code(language, path):
+    with pytest.raises(ValueError, match="not valid"):
+        generate(language, "GET", path, None)

@@ -9,7 +9,8 @@ from vipmp_docs_mcp.bundle.models import FORMAT_VERSION, ContentBundle, Page
 
 from . import tables
 from .endpoints import EndpointCollector
-from .markdown import front_matter_title, parse_sections, render_page
+from .examples import request_examples
+from .markdown import Section, front_matter_title, parse_sections, render_page
 from .releases import parse_releases
 
 PAGES_ROOT = Path("src/pages")
@@ -50,12 +51,18 @@ def build_bundle(source: Path) -> tuple[ContentBundle, BuildReport]:
     )
     report = BuildReport()
     collector = EndpointCollector()
+    parsed: dict[str, list[Section]] = {}
     root = source / PAGES_ROOT
     for file in sorted(root.rglob("*.md")):
         relative = file.relative_to(root)
         if relative != _NAVIGATION:
-            _add_page(bundle, report, collector, relative, file.read_text(encoding="utf-8"))
+            text = file.read_text(encoding="utf-8")
+            path, sections = _add_page(bundle, report, collector, relative, text)
+            parsed[path] = sections
     bundle.endpoints = collector.endpoints()
+    # Needs every page's endpoints first, to know which page is the reference for each.
+    for path, sections in parsed.items():
+        bundle.request_examples.extend(request_examples(path, sections, bundle.endpoints))
     bundle.releases.sort(key=lambda release: release.date, reverse=True)
     return bundle, report
 
@@ -72,13 +79,13 @@ def _add_page(
     collector: EndpointCollector,
     relative: Path,
     source: str,
-) -> None:
+) -> tuple[str, list[Section]]:
     path = site_path(relative)
     markdown = render_page(source, path, is_index=relative.stem == "index")
     sections = parse_sections(markdown)
     if not any(section.body for section in sections):
         report.empty_pages.append(path)
-        return
+        return path, sections
     heading = next((section.heading for section in sections if section.level == 1), "")
     title = heading or front_matter_title(source) or path
     area = _AREAS.get(relative.parts[0], "general")
@@ -86,7 +93,7 @@ def _add_page(
     collector.add_page(path, sections)
     if "/release-notes" in path:
         bundle.releases.extend(parse_releases(path, sections))
-        return
+        return path, sections
     bundle.validation_rules.extend(tables.validation_rules(path, sections))
     for section in sections:
         bundle.field_tables.extend(tables.field_tables(path, section))
@@ -97,6 +104,7 @@ def _add_page(
             for table in section.tables
             if tables.is_unrecognised(table)
         )
+    return path, sections
 
 
 def _git(source: Path, *arguments: str) -> str:
