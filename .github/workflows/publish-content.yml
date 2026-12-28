@@ -33,6 +33,7 @@ jobs:
       contents: read
     outputs:
       changed: ${{ steps.build.outputs.changed }}
+      gaps: ${{ steps.build.outputs.gaps }}
       commit: ${{ steps.build.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -129,9 +130,9 @@ jobs:
         env:
           COMMIT: ${{ needs.build.outputs.commit }}
 
-  report-failure:
+  report:
     needs: [build, publish]
-    if: failure()
+    if: failure() || (success() || needs.publish.result == 'skipped') && needs.build.outputs.gaps == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -143,10 +144,18 @@ jobs:
           name: build-log
 
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PUBLISHED: ${{ needs.build.result == 'success' && needs.publish.result != 'failure' }}
         with:
           script: |
             const fs = require('fs');
-            const title = 'Content publishing is failing';
+            const published = process.env.PUBLISHED === 'true';
+            const title = published
+              ? 'Some of the docs are not fully indexed'
+              : 'Content publishing is failing';
+            const summary = published
+              ? 'The content was published, but the builder could not use all of it. The page text is complete.'
+              : 'Nothing was published, so users keep the last good content.';
             const { data: open } = await github.rest.issues.listForRepo({
               ...context.repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
             });
@@ -158,5 +167,5 @@ jobs:
             await github.rest.issues.create({
               ...context.repo,
               title,
-              body: `Nothing was published, so users keep the last good content.\n\n[Failed run](${run})\n\n\`\`\`\n${log}\n\`\`\`\n\nSee "The content bundle" in CONTRIBUTING.md.`,
+              body: `${summary}\n\n[Workflow run](${run})\n\n\`\`\`\n${log}\n\`\`\`\n\nSee "The content bundle" in CONTRIBUTING.md.`,
             });

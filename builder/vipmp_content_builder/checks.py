@@ -14,28 +14,35 @@ MINIMUM_COUNTS = {
     "status_codes": 10,
     "validation_rules": 3,
     "releases": 30,
+    "request_examples": 15,
 }
 MAXIMUM_DROP = 0.1
 
 
-def find_problems(
-    bundle: ContentBundle, report: BuildReport, previous: ContentBundle | None
-) -> list[str]:
+def find_gaps(report: BuildReport) -> list[str]:
+    """List content the builder could not use fully, for someone to look at.
+
+    These don't stop publishing. The page text is complete either way, and holding back
+    every other update until the builder is changed would cost users more.
+    """
+    gaps = [
+        f"Table looks like API data but matches no known layout: {table}"
+        for table in report.unrecognised_tables
+    ]
+    return gaps + [f"Page has no content: {page}" for page in report.empty_pages]
+
+
+def find_problems(bundle: ContentBundle, previous: ContentBundle | None) -> list[str]:
     """List the reasons a bundle should not be published automatically.
 
     Args:
         bundle: The newly built bundle.
-        report: What the build skipped or did not understand.
         previous: The bundle published now, if there is one.
 
     Returns:
         One message per problem; empty when the bundle is safe to publish.
     """
-    problems = [
-        f"Table looks like API data but matches no known layout: {table}"
-        for table in report.unrecognised_tables
-    ]
-    problems.extend(f"Page has no content: {page}" for page in report.empty_pages)
+    problems = []
     for name in COLLECTION_NAMES:
         count = len(getattr(bundle, name))
         if count < MINIMUM_COUNTS[name]:

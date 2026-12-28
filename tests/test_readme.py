@@ -1,13 +1,4 @@
-"""
-Tests that keep README.md honest about what the server exposes.
-
-The README's tool tables are what a human reads before installing, and
-nothing kept them in sync with `server.py`. Both directions had drifted:
-`vipmp_server_info` shipped and was never documented, and the tables still
-cited `get_vipmp_releases`, removed in 0.12.0 in favour of
-`list_vipmp_releases`. `tests/test_manifest.py` catches the equivalent drift
-in `manifest.json`; this catches it in the prose.
-"""
+"""Keep the README's tool tables in step with the server."""
 
 from __future__ import annotations
 

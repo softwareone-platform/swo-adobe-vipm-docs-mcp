@@ -75,8 +75,23 @@ class FieldTable(Record):
 
 
 @dataclass
+class RequestExample(Record):
+    """A request body Adobe shows for an operation, as JSON text."""
+
+    method: str
+    path: str
+    page: str
+    section: list[str]
+    body: str
+
+
+@dataclass
 class ErrorCode(Record):
-    """One documented error code, or a reason code belonging to a parent code."""
+    """One documented error code, or a reason code belonging to a parent code.
+
+    ``endpoints`` holds ``METHOD /path`` strings, or ``*`` when any operation can fail
+    this way. ``operations`` is Adobe's own wording.
+    """
 
     code: str
     message: str
@@ -84,7 +99,7 @@ class ErrorCode(Record):
     section: list[str]
     parent_code: str = ""
     operations: str = ""
-    endpoint: str = ""
+    endpoints: list[str] = field(default_factory=list)
     http_status: str = ""
     response: str = ""
     resolution: str = ""
@@ -137,6 +152,7 @@ class ContentBundle(Record):
     status_codes: list[StatusCode] = field(default_factory=list)
     validation_rules: list[ValidationRule] = field(default_factory=list)
     releases: list[Release] = field(default_factory=list)
+    request_examples: list[RequestExample] = field(default_factory=list)
 
     def to_mapping(self) -> dict[str, Any]:
         """Return the bundle as plain JSON-serialisable data."""
@@ -160,7 +176,7 @@ class ContentBundle(Record):
             )
         try:
             collections = {
-                name: [record.from_mapping(entry) for entry in raw[name]]
+                name: [record.from_mapping(entry) for entry in raw.get(name, [])]
                 for name, record in _COLLECTIONS.items()
             }
             return super().from_mapping({**raw, **collections})
@@ -194,5 +210,6 @@ _COLLECTIONS: dict[str, type[Record]] = {
     "status_codes": StatusCode,
     "validation_rules": ValidationRule,
     "releases": Release,
+    "request_examples": RequestExample,
 }
 COLLECTION_NAMES = tuple(_COLLECTIONS)

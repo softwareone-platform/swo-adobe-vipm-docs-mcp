@@ -23,9 +23,7 @@ def _cache_dir() -> Path:
         base = Path.home() / "Library" / "Caches"
     else:
         base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
-    path = base / "swo-adobe-vipm-docs-mcp"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    return base / "swo-adobe-vipm-docs-mcp"
 
 
 CACHE_DIR = _cache_dir()
@@ -44,12 +42,18 @@ def configure_logging(level: str | int = "INFO") -> logging.Logger:
         level = getattr(logging, level.upper(), logging.INFO)
     logger.setLevel(level)
 
-    handler = RotatingFileHandler(
-        LOG_FILE,
-        maxBytes=1_000_000,  # 1 MB per file
-        backupCount=3,
-        encoding="utf-8",
-    )
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        handler: logging.Handler = RotatingFileHandler(
+            LOG_FILE,
+            maxBytes=1_000_000,
+            backupCount=3,
+            encoding="utf-8",
+        )
+    except OSError as exc:
+        # The server works without a log file, so a read-only home must not stop it.
+        logger.warning("not logging to a file: %s", exc)
+        return logger
     formatter = logging.Formatter(
         fmt="%(asctime)s %(levelname)-7s %(name)s %(message)s",
         datefmt="%Y-%m-%dT%H:%M:%S%z",

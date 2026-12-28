@@ -15,7 +15,7 @@ from vipmp_docs_mcp.bundle.models import (
 )
 
 from .build import build_bundle
-from .checks import find_problems, has_changed
+from .checks import find_gaps, find_problems, has_changed
 
 
 def main() -> int:
@@ -37,18 +37,26 @@ def main() -> int:
         before = f" (was {len(getattr(previous, name))})" if previous else ""
         print(f"{name}: {len(getattr(bundle, name))}{before}")
 
-    problems = find_problems(bundle, report, None if options.accept_drops else previous)
+    gaps = find_gaps(report)
+    if gaps:
+        print("\n".join(["", "Needs attention:", *(f"- {gap}" for gap in gaps)]))
+    problems = find_problems(bundle, None if options.accept_drops else previous)
     if problems:
         print("\n".join(["", "Not publishing:", *(f"- {problem}" for problem in problems)]))
         return 1
 
+    print()
     changed = has_changed(bundle, previous)
     if changed:
         _write(bundle, options.output / f"v{FORMAT_VERSION}")
     print("changed" if changed else "unchanged")
     if github_output := os.environ.get("GITHUB_OUTPUT"):
         with Path(github_output).open("a", encoding="utf-8") as stream:
-            stream.write(f"changed={str(changed).lower()}\ncommit={bundle.source_commit}\n")
+            stream.write(
+                f"changed={str(changed).lower()}\n"
+                f"gaps={str(bool(gaps)).lower()}\n"
+                f"commit={bundle.source_commit}\n"
+            )
     return 0
 
 

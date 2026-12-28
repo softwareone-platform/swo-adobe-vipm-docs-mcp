@@ -46,13 +46,13 @@ class EndpointCollector:
     def add_page(self, page: str, sections: list[Section]) -> None:
         """Record every operation mentioned on a page outside code samples."""
         for section in sections:
-            for table in section.tables:
-                self._add_table(page, section, table.headers, table.rows)
-            for method, path in _INLINE.findall(plain_text(section.heading)):
-                self._add(method, path, page, _HEADING_SCORE)
             is_intro = section.level <= 1
-            for method, path in _INLINE.findall(plain_text("\n".join(section.prose))):
-                self._add(method, path, page, _INTRO_SCORE if is_intro else _MENTION_SCORE)
+            for operation in _in_tables(section):
+                self._add(operation, page, _TABLE_SCORE if is_intro else _HEADING_SCORE)
+            for operation in _in_text(section.heading):
+                self._add(operation, page, _HEADING_SCORE)
+            for operation in _in_text("\n".join(section.prose)):
+                self._add(operation, page, _INTRO_SCORE if is_intro else _MENTION_SCORE)
 
     def endpoints(self) -> list[Endpoint]:
         """Return the operations sorted by path, each with its pages ranked."""
@@ -63,26 +63,42 @@ class EndpointCollector:
             )
         ]
 
-    def _add_table(
-        self, page: str, section: Section, headers: list[str], rows: list[list[str]]
-    ) -> None:
-        if not {"endpoint", "path"} & set(headers):
-            return
-        score = _TABLE_SCORE if section.level <= 1 else _HEADING_SCORE
-        for row in rows:
+    def _add(self, operation: tuple[str, str], page: str, score: int) -> None:
+        weight = 0 if _SECONDARY_PAGE.search(page) else score
+        if weight and _REFERENCE_SLUG.get(operation[0], "\0") in page:
+            weight += _REFERENCE_BONUS
+        scores = self._scores[operation]
+        scores[page] = max(scores[page], weight)
+
+
+def operations_in_line(line: str) -> list[tuple[str, str]]:
+    """Return the ``(method, path)`` pairs in a line of prose or a table row."""
+    text = plain_text(line)
+    path = _BARE_PATH.search(text)
+    method = next((cell for cell in map(str.strip, text.split("|")) if _VERB.match(cell)), None)
+    return _in_text(line) or ([_operation(method, path.group(1))] if method and path else [])
+
+
+def _in_text(text: str) -> list[tuple[str, str]]:
+    return [_operation(method, path) for method, path in _INLINE.findall(plain_text(text))]
+
+
+def _in_tables(section: Section) -> list[tuple[str, str]]:
+    found = []
+    for table in section.tables:
+        if not {"endpoint", "path"} & set(table.headers):
+            continue
+        for row in table.rows:
             method = next((cell for cell in row if _VERB.match(cell)), None)
             path = next((match for cell in row if (match := _BARE_PATH.search(cell))), None)
             if method and path:
-                self._add(method, path.group(1), page, score)
+                found.append(_operation(method, path.group(1)))
+    return found
 
-    def _add(self, method: str, raw_path: str, page: str, score: int) -> None:
-        path = canonical_path(raw_path)
-        method = method.upper()
-        scores = self._scores[method, _CORRECTIONS.get(path, path)]
-        weight = 0 if _SECONDARY_PAGE.search(page) else score
-        if weight and _REFERENCE_SLUG.get(method, "\0") in page:
-            weight += _REFERENCE_BONUS
-        scores[page] = max(scores[page], weight)
+
+def _operation(method: str, raw_path: str) -> tuple[str, str]:
+    path = canonical_path(raw_path)
+    return method.upper(), _CORRECTIONS.get(path, path)
 
 
 def canonical_path(raw_path: str) -> str:

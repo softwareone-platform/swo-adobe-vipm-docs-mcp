@@ -35,17 +35,11 @@ jobs:
       - name: Format check
         run: ruff format --check src/ builder/ tests/ scripts/ examples/
 
-      - name: Import check
-        run: |
-          python -c "from vipmp_docs_mcp import server; print(f'Loaded {len(server._get_sitemap())} sitemap entries')"
-
-      - name: Console script is registered
-        # Smoke-test that entry point resolves. We can't actually invoke it
-        # (mcp.run() blocks on stdio), but `which` proves it installed.
-        run: which vipmp-docs-mcp
-
       - name: Tests (with coverage)
         run: pytest -v --cov=vipmp_docs_mcp --cov-report=term-missing --cov-report=xml
+
+      - name: Smoke test over stdio
+        run: python scripts/smoke_test.py
 
       - name: Upload coverage report
         if: matrix.python-version == '3.12'

@@ -10,11 +10,8 @@ Each prompt below returns a Markdown string. The client will inject it
 as the user's next message.
 
 The training-curriculum walkthroughs (``learn_*``) ground every claim in
-Adobe's live docs only — the user-visible promise is that a walkthrough
-is citable against the official API reference. SoftwareOne-specific
-operational tips live in a separate surface (``get_vipmp_tips`` tool),
-fetched explicitly when a user asks. Each walkthrough closes with a
-signpost pointing at that tool so learners discover it.
+Adobe's docs only — the user-visible promise is that a walkthrough
+is citable against the official API reference.
 """
 
 from __future__ import annotations
@@ -23,31 +20,13 @@ from typing import Literal
 
 from mcp.server.mcpserver import MCPServer
 
-# Shared pieces for the training-curriculum walkthroughs. Centralising
-# these means every ``learn_*`` prompt makes the same promise (Adobe
-# docs are the sole source) and the same signpost (tips live in a
-# separate tool), without repeating seven near-identical paragraphs.
-
+# Shared by the ``learn_*`` walkthroughs, so each makes the same promise.
 _ADOBE_SOLE_SOURCE_DIRECTIVE = (
     "Ground every claim in the Adobe docs you've fetched during this "
     "walkthrough. If Adobe's docs are silent on a point, say so plainly "
     "— don't fill gaps from prior knowledge. A learner should be able "
     "to cite anything you teach back to the official reference."
 )
-
-
-def _tips_signpost(topic: str) -> str:
-    """Closing line for every walkthrough — surfaces the tips tool so
-    learners discover SWO-specific context without it being forced into
-    the Adobe-sourced walkthrough itself."""
-    return (
-        f"After the walkthrough, close with one sentence: "
-        f'*"For SoftwareOne operational tips on this topic, ask me for '
-        f"'{topic} tips' — they cover commercial rules, gotchas, and "
-        f"field-experience notes that Adobe's docs don't.\"* "
-        f"This is how learners find tips content without it polluting "
-        f"the Adobe-grounded walkthrough."
-    )
 
 
 def register_prompts(mcp: MCPServer) -> None:
@@ -73,19 +52,15 @@ def register_prompts(mcp: MCPServer) -> None:
 ```
 
 Please:
-1. Call `search_vipmp_docs` with a query matching the endpoint
-   (e.g. "{endpoint.split()[-1].strip("/").split("/")[-1].replace("-", " ")}")
-   to find the right docs page.
-2. Call `get_vipmp_schema` with the relevant resource name to fetch the
-   field definitions.
-3. For each field in my body, check:
-   - Is it a valid field name on this resource?
-   - Is the type correct? (e.g. String vs Integer, date format)
-   - Are there constraints (Max length, regex, enum values) it violates?
-   - Are any required fields missing?
-4. Call `list_vipmp_error_codes` with the endpoint to surface the
-   specific errors my body could produce.
-5. Summarise: valid, and/or a prioritised list of issues to fix.
+1. Call `validate_vipmp_request` with the endpoint and body. It checks
+   names, types, lengths, formats and missing fields, including nested ones.
+2. Call `describe_vipmp_endpoint` for the endpoint, and read its docs page
+   with `get_vipmp_page` for rules the validator can't check, such as
+   allowed values and combinations that depend on the order type.
+3. From the endpoint's error codes, pick out the ones this body could
+   actually trigger.
+4. Summarise: a prioritised list of issues to fix, separating definite
+   errors from things to double-check.
 
 Be specific — quote the docs verbatim when flagging problems.
 """
@@ -139,7 +114,7 @@ If the code isn't documented, say so plainly — don't make something up.
                 model can look up actual IDs from the price list docs).
             market_segment: Market segment code (default "COM" for Commercial).
         """
-        return f"""Help me draft a VIPMP `POST /v3/orders` request.
+        return f"""Help me draft a VIPMP `POST /v3/customers/{customer_id}/orders` request.
 
 **Context:**
 - Customer ID: `{customer_id}`
@@ -149,8 +124,8 @@ If the code isn't documented, say so plainly — don't make something up.
 Please:
 1. Call `search_vipmp_docs` with `query="create order"` to fetch the
    Create Order docs page.
-2. Call `get_vipmp_schema` with `resource_name="order"` (and any nested
-   types like "order item") to get the full field list.
+2. Call `describe_vipmp_endpoint` for `POST /v3/customers/{customer_id}/orders`,
+   and `get_vipmp_schema` with `resource_name="lineItem"` for the item fields.
 3. Walk me through the prerequisites:
    - Does the customer account need to exist and be in a specific state?
    - Do I need a reseller relationship? Deployment?
@@ -160,7 +135,8 @@ Please:
 5. Call `get_vipmp_code_examples` with the create-order docs path and
    `language="json"` to show me a reference example next to yours.
 6. Show the expected 201 response shape and the error codes I should
-   handle (call `list_vipmp_error_codes` with `query="orders"`).
+   handle.
+7. Call `validate_vipmp_request` with the finished body and fix what it finds.
 
 Be explicit about any assumptions. If the schema demands something I
 haven't told you about, ask me for it rather than inventing a value.
@@ -240,20 +216,19 @@ rather than padding with older content.
 **Feature:** {feature}
 
 Please:
-1. Call `list_vipmp_releases` (no date filter) and search the titles +
-   bodies for the feature. Likely status buckets:
-   - **Live in production** — found under `section="api_changes"`, with
+1. Call `list_vipmp_releases` with `query` set to the feature's key words
+   and no date filter. Likely status buckets:
+   - **Live in production** — found under `section="production"`, with
      a specific date
    - **In Sandbox** — found under `section="sandbox"` but not yet in
-     `api_changes`
+     `production`
    - **Upcoming** — found under `section="upcoming"`
    - **Not documented** — none of the above matched
 2. If status is "Live", also call `search_vipmp_docs` with the feature
    name to find the canonical reference page for the feature and
    surface it.
-3. If status is "Upcoming", note that Adobe's upcoming-releases page is
-   sometimes a stub — treat any finding there as provisional and
-   suggest I ask my Adobe contact for timing.
+3. If status is "Upcoming", treat the dates as provisional and suggest I
+   ask my Adobe contact for timing.
 4. If status is "Not documented", don't make something up. Try once
    more with loose keywords from the feature name, then say the feature
    isn't in the docs index and suggest the user verify the feature name
@@ -302,8 +277,8 @@ Please:
    to find the 3YC docs pages.
 2. Call `get_vipmp_page` on each relevant page — the 3YC overview, the
    3YC-related APIs, and any page about minimum commit quantities.
-3. Call `get_vipmp_schema` with `resource_name="three year commit"` (or
-   whatever resource names appear) for the field shapes.
+3. Call `get_vipmp_schema` with `resource_name="customer"` for the field
+   shapes; 3YC data sits in its `benefits`.
 4. Walk me through:
    - **Eligibility rules:** who can enroll, in what state, under what
      licensing model (Adobe has specific cut-offs)
@@ -323,16 +298,7 @@ Quote the docs directly when stating rules — don't paraphrase limits.
     # ----------------------------------------------------------------
     # Training curriculum — onboarding router + six concept walkthroughs.
     #
-    # Every walkthrough grounds its teaching in Adobe's live docs. SWO-
-    # specific operational tips live in a separate tool — `get_vipmp_tips`
-    # — and walkthroughs close by signposting that tool. This split
-    # emerged after several attempts to weave SWO-contributed content
-    # INTO walkthrough prompts: LLMs consistently treated injected prose
-    # as ambient context and wrote around it. Separating by user intent
-    # (walkthrough = Adobe content I can cite; tips = SWO tribal
-    # knowledge) matches how real learners ask questions, and lets the
-    # LLM's natural pedagogy produce strong Adobe-grounded walkthroughs
-    # without fighting it.
+    # Every walkthrough grounds its teaching in Adobe's docs.
     # ----------------------------------------------------------------
 
     @mcp.prompt()
@@ -356,7 +322,7 @@ Quote the docs directly when stating rules — don't paraphrase limits.
 - **Role:** {role}{goal_line}
 
 You have six walkthrough prompts available that I can invoke next — each
-teaches one area, grounded in Adobe's live docs:
+teaches one area, grounded in Adobe's docs:
 
 1. `learn_customer_lifecycle` — states, transitions, onboarding
 2. `learn_ordering_flow` — placing an order end-to-end
@@ -364,12 +330,6 @@ teaches one area, grounded in Adobe's live docs:
 4. `learn_subscriptions_and_renewals` — coterm, auto-renew, proration
 5. `learn_returns_and_refunds` — windows, rules, API sequence
 6. `learn_auth_and_sandbox` — IMS, credentials, safe testing
-
-There's also a separate tips surface for SoftwareOne-specific operational
-context that Adobe's docs don't cover — commercial rules, gotchas,
-field-experience notes. Reach it via `get_vipmp_tips("<topic>")`, or by
-asking me for "tips on X" once you're past the basics. Tips complement
-the walkthroughs; they don't replace them.
 
 Please:
 
@@ -387,7 +347,7 @@ Please:
 
 Be patient and concrete. Prefer examples to abstractions. If I ask
 something the docs don't cover cleanly, say so plainly rather than
-guessing — and point me at `get_vipmp_tips` if SWO might have context.
+guessing.
 """
 
     @mcp.prompt()
@@ -396,7 +356,7 @@ guessing — and point me at `get_vipmp_tips` if SWO might have context.
         Walkthrough: VIPMP customer lifecycle. Covers the business
         states a customer passes through, the API transitions between
         them, and the gotchas that bite real implementations. Grounded
-        in Adobe's live docs.
+        in Adobe's docs.
         """
         return f"""Teach me the VIPMP customer lifecycle — the business
 state machine AND the API that implements it. I want this to serve
@@ -425,8 +385,6 @@ that depend on it, so don't shy away from either angle.
    one-way transitions.
 6. End with two short "check my understanding" questions — not a
    quiz, just enough to surface gaps.
-
-{_tips_signpost("customer lifecycle")}
 """
 
     @mcp.prompt()
@@ -435,7 +393,7 @@ that depend on it, so don't shy away from either angle.
         Walkthrough: VIPMP ordering flow end-to-end. Covers what an
         order means commercially, the API sequence to place one, and
         the failure modes that matter in production. Grounded in
-        Adobe's live docs.
+        Adobe's docs.
         """
         return f"""Teach me how VIPMP ordering works end-to-end —
 from the commercial meaning of an order to the API sequence to place
@@ -453,21 +411,19 @@ one successfully. Tech + business context both welcome.
    partner, and when the order is truly "live" vs merely accepted.
 3. Walk the happy-path API sequence:
    - Prerequisites (customer account state, reseller linkage, etc.)
-   - `POST /v3/orders` — call `describe_vipmp_endpoint` and explain
+   - `POST /v3/customers/{{customer-id}}/orders` — call `describe_vipmp_endpoint` and explain
      the body shape plus any gotchas with offer IDs or quantities
    - Polling / webhook model for status — whichever Adobe actually
      documents
 4. Show a minimum viable request body (ask `get_vipmp_code_examples`
    for a reference example) and annotate each field with why it
    matters.
-5. Error handling: `list_vipmp_error_codes` with `query="orders"` —
-   group by "fixable by the partner" vs "requires Adobe / SWO
+5. Error handling: `list_vipmp_error_codes` with `query="POST /v3/customers/{{customer-id}}/orders"` —
+   group by "fixable by the partner" vs "requires Adobe
    intervention."
 6. End with one scenario-based question: "given customer X with
    state Y and target Z, walk me through what you'd do." Use it to
    check the learner mapped business → API correctly.
-
-{_tips_signpost("ordering flow")}
 """
 
     @mcp.prompt()
@@ -475,7 +431,7 @@ one successfully. Tech + business context both welcome.
         """
         Walkthrough: 3-Year Commit (3YC). Covers eligibility,
         commit-quantity math, enrollment flow, and the commercial
-        consequences of under-consumption. Grounded in Adobe's live docs.
+        consequences of under-consumption. Grounded in Adobe's docs.
         """
         return f"""Teach me about the VIPMP 3-Year Commit (3YC) program
 — what it is commercially, who's eligible, how the commit math works,
@@ -507,8 +463,6 @@ and how a partner enrolls a customer through the API.
    what's the year-1 vs year-3 pricing picture.
 
 Quote documented limits verbatim — don't paraphrase numbers.
-
-{_tips_signpost("3YC")}
 """
 
     @mcp.prompt()
@@ -516,7 +470,7 @@ Quote documented limits verbatim — don't paraphrase numbers.
         """
         Walkthrough: subscriptions and renewals. Covers cotermination,
         auto-renew, proration for mid-term changes, and the API surface
-        that makes it all go. Grounded in Adobe's live docs.
+        that makes it all go. Grounded in Adobe's docs.
         """
         return f"""Teach me how VIPMP subscriptions and renewals work
 — cotermination, auto-renew behaviour, proration for mid-term changes,
@@ -547,14 +501,13 @@ and the API surface underneath all of it.
      post-anniversary
 5. `describe_vipmp_endpoint` for the two or three most important
    subscription endpoints. Show request + expected response.
-6. `list_vipmp_error_codes` with `query="subscription"` and
-   `query="renewal"` — flag the ones that come up during renewal
+6. `list_vipmp_error_codes` with
+   `query="PATCH /v3/customers/{{customer-id}}/subscriptions/{{subscription-id}}"`
+   and `query="renewal"` — flag the ones that come up during renewal
    windows specifically.
 7. End with: "walk me through what the API calls look like if a
    customer wants to add 5 more seats to an active subscription 3
    months in." Let the learner attempt it.
-
-{_tips_signpost("subscriptions and renewals")}
 """
 
     @mcp.prompt()
@@ -563,7 +516,7 @@ and the API surface underneath all of it.
         Walkthrough: returns and refunds. Covers the return window,
         what qualifies as a return vs cancellation vs downgrade,
         refund mechanics, and the API sequence for each. Grounded in
-        Adobe's live docs.
+        Adobe's docs.
         """
         return f"""Teach me how returns and refunds work in VIPMP —
 the commercial rules (return windows, what qualifies, who gets
@@ -600,8 +553,6 @@ refunded) and the API sequence that implements them.
 
 If Adobe's docs are thin on refund mechanics (they often are — it's
 partly a commercial process, not an API one), say so explicitly.
-
-{_tips_signpost("returns and refunds")}
 """
 
     @mcp.prompt()
@@ -610,7 +561,7 @@ partly a commercial process, not an API one), say so explicitly.
         Walkthrough: authentication, IMS credentials, and safe use of
         the Adobe VIPMP sandbox. Covers what a partner actually needs
         to start making API calls without breaking production. Grounded
-        in Adobe's live docs.
+        in Adobe's docs.
         """
         return f"""Teach me how authentication works against the VIPMP
 API and how to use the sandbox safely. I want to make my first call
@@ -639,11 +590,9 @@ without accidentally touching production data.
    hit in sandbox to confirm auth works before doing anything with
    side effects. `describe_vipmp_endpoint` for it.
 5. Common auth errors: `list_vipmp_error_codes` with
-   `query="authentication"` and `query="token"` — explain what each
+   `query="Adobe I/O"` — explain what each
    actually indicates.
 6. End with: "describe the minimum you need in place — credentials,
    env vars, code — to call one endpoint against sandbox." Let the
    learner list it; correct as needed.
-
-{_tips_signpost("auth and sandbox")}
 """
