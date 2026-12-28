@@ -5,7 +5,7 @@ import sys
 import pytest
 from vipmp_content_builder import __main__ as cli
 from vipmp_content_builder import checks
-from vipmp_content_builder.build import BuildReport, build_bundle
+from vipmp_content_builder.build import build_bundle
 
 from vipmp_docs_mcp.bundle.models import ContentBundle
 
@@ -83,14 +83,25 @@ def test_unchanged_content_is_not_republished(run_cli, no_minimums, capsys):
     assert capsys.readouterr().out.endswith("unchanged\n")
 
 
-def test_reports_unknown_tables_and_sharp_drops(source, no_minimums):
+def test_reports_sharp_drops(source, no_minimums):
     bundle, _ = build_bundle(source)
     previous, _ = build_bundle(source)
     previous.pages = previous.pages * 2
 
-    result = checks.find_problems(bundle, BuildReport(["/p line 1: a"], []), previous)
+    result = checks.find_problems(bundle, previous)
 
-    assert result == [
-        "Table looks like API data but matches no known layout: /p line 1: a",
-        "pages fell from 6 to 3",
-    ]
+    assert result == ["pages fell from 6 to 3"]
+
+
+def test_publishes_despite_an_unknown_table_and_says_so(
+    source, run_cli, no_minimums, monkeypatch, tmp_path
+):
+    page = source / "src/pages/docs/new.md"
+    page.write_text("# New\n\n| Error code family | Meaning |\n|---|---|\n| 11xx | Bad |")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "output"))
+
+    code, directory = run_cli()
+
+    outputs = (tmp_path / "output").read_text().splitlines()
+    assert (code, outputs[:2]) == (0, ["changed=true", "gaps=true"])
+    assert "11xx" in (directory / "content.json").read_text(encoding="utf-8")

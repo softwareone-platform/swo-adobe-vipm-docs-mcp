@@ -85,10 +85,14 @@ PYTHONPATH=src:builder python -m vipmp_content_builder --source ../VIPMP --outpu
 [`publish-content.yml`](.github/workflows/publish-content.yml) does the same hourly and
 pushes to the `content` branch, which needs no PR or release.
 
-**When it opens an issue**, nothing was published and users keep the last good content.
-The usual cause is a table layout the builder doesn't know: add its column names in
-`tables.py`, with a test. If a large drop in counts is genuine, run the workflow by hand
-with *accept large drops* ticked.
+**When it opens an issue**, the title says which of two things happened:
+
+- *Some of the docs are not fully indexed.* The content was published, but a table has a
+  layout the builder doesn't know, so its codes or fields are only in the page text. Add
+  its column names in `tables.py`, with a test.
+- *Content publishing is failing.* Nothing was published, and users keep the last good
+  content. Usually a count dropped sharply. If the drop is genuine, run the workflow by
+  hand with *accept large drops* ticked.
 
 **To roll back**, disable the workflow, then run it by hand with an older Adobe commit
 as `adobe_ref`. Leave it disabled until the problem is fixed, or the next hourly run will
