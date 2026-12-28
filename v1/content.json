@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "built_at": "2026-12-28T11:57:31+00:00",
+ "built_at": "2026-12-28T12:26:26+00:00",
  "source_commit": "d75204c42cd4c5cfd44f5c6307099b2de711e2c0",
  "source_committed_at": "2026-12-17T09:00:23Z",
  "pages": [
@@ -8365,7 +8365,7 @@
     {
      "name": "qualification.requirementSets[].conditions[].unit",
      "type": "String",
-     "required": true,
+     "required": null,
      "read_only": false,
      "description": "Required when RETENTION_RATE is returned: PERCENTAGE, CONSUMABLE, QUANTITY, or CREDITS. Read together with value. The unit CONSUMABLE is singular and differs from offerType: CONSUMABLES.",
      "constraints": ""
@@ -9723,7 +9723,10 @@
    ],
    "parent_code": "",
    "operations": "Create Customer, Update Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers",
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -9738,7 +9741,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -9752,7 +9757,10 @@
    ],
    "parent_code": "",
    "operations": "Create report, List reports",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/reports",
+    "GET /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": "Invalid scope level, dataset, report type, format, filter values, limit, or offset; blank reseller IDs; or a datasets array that does not contain exactly one item."
@@ -9766,7 +9774,9 @@
    ],
    "parent_code": "",
    "operations": "Create report",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": "Unknown field or a filter unsupported for the selected dataset and type."
@@ -9780,7 +9790,9 @@
    ],
    "parent_code": "",
    "operations": "Create report",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": "Missing scope, scope.level, datasets, datasets[].dataset, or datasets[].type; missing scope.ids for reseller scope."
@@ -9794,7 +9806,9 @@
    ],
    "parent_code": "",
    "operations": "Create report",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": "A matching report from the same partner is already INITIATED or IN_PROGRESS. The response identifies the existing report in additionalDetails; no new report is created."
@@ -9808,7 +9822,9 @@
    ],
    "parent_code": "",
    "operations": "Create report",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": "Missing x-correlation-id."
@@ -9822,7 +9838,9 @@
    ],
    "parent_code": "",
    "operations": "Get report status",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/reports/{report-id}"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": "Report ID not found."
@@ -9836,7 +9854,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "500",
    "response": "",
    "resolution": "Unexpected error."
@@ -9850,7 +9870,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "503",
    "response": "",
    "resolution": "Report service unavailable or timing out."
@@ -9864,7 +9886,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order,\nPreview Order,\nUpdate Subscription,\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -9878,7 +9904,9 @@
    ],
    "parent_code": "",
    "operations": "Get Flexible Discounts",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/flex-discounts"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -9892,7 +9920,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order,\nPreview Order,\nUpdate Subscription,\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -9906,7 +9938,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order,\nPreview Order,\nUpdate Subscription,\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -9920,7 +9956,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order,\nPreview Order,\nUpdate Subscription,\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -9934,7 +9974,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order,\nPreview Order,\nUpdate Subscription,\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -9949,7 +9993,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer is in the required commitment status and that the number of seats being migrated meets the minimum percentage required for the discount."
@@ -9964,7 +10008,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer account is in the required commitment status before applying the discount."
@@ -9979,7 +10023,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer is in the required commitment status and that the committed license quantity meets the minimum requirement for the discount."
@@ -9994,7 +10038,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the number of seats being upgraded meets the minimum percentage required for the discount before applying the discount code."
@@ -10008,7 +10052,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Some Fields are Invalid.\"\n\"additionalDetails\": [\"Invalid coterm date for Large Government Agency\"]",
    "resolution": ""
@@ -10022,7 +10068,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Invalid Address\",\n\"additionalDetails\": [\"Account country does not match with the linked account group country\"]",
    "resolution": ""
@@ -10036,7 +10084,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "GET /v3/linked_membership_groups",
+   "endpoints": [
+    "GET /v3/linked_membership_groups"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Invalid Address\",\n\"additionalDetails\": [ \"Invalid Country\"]",
    "resolution": ""
@@ -10050,7 +10100,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "GET /v3/linked_membership_groups",
+   "endpoints": [
+    "GET /v3/linked_membership_groups"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Invalid Address\",\n\"additionalDetails\": [ \"Country cannot be null or empty]",
    "resolution": ""
@@ -10064,7 +10116,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "GET /v3/linked_membership_groups",
+   "endpoints": [
+    "GET /v3/linked_membership_groups"
+   ],
    "http_status": "",
    "response": "404 NOT FOUND\n\"message\": \"Linked Account Group Not Found\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10078,7 +10132,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"3YC Customer not allowed\",\n\"additionalDetails\": [\"3YC Customer not allowed for Large Government Agency\"]",
    "resolution": ""
@@ -10092,7 +10148,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": Invalid group id\",\n\"additionalDetails\": [“Account and Linked Account group are not part of the same distributor”]",
    "resolution": ""
@@ -10106,7 +10164,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "PATCH /v3/customers/{customer-id}",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Market segment not allowed for Large Government Agency\",\n\"additionalDetails\": [ ]",
    "resolution": ""
@@ -10120,7 +10180,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v1/account_groups",
+   "endpoints": [],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Market segment not allowed for Large Government Agency\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10134,7 +10194,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Market segment not allowed for Large Government Agency\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10148,7 +10210,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/memberships/{membership-id}/transfers",
+   "endpoints": [
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Large Government Agency is not enabled for partner\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10162,7 +10226,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "PATCH /v3/customers/{customer-id}",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Large Government Agency is not enabled for partner\",\n\"additionalDetails\": [ ]",
    "resolution": ""
@@ -10176,7 +10242,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Large Government Agency is not enabled for partner\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10190,7 +10258,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "PATCH /v3/customers/{customer-id}/reseller-changes",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/reseller-changes"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Large Government Agency is not enabled for partner\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10204,7 +10274,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Large Government Agency is not enabled for customer\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10218,7 +10290,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/linked_membership/enroll/{linked-membership-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Large Government Agency is not enabled for linked account group\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10232,7 +10306,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "PATCH /v3/customers/{customer-id}",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Invalid country for Large Government Agency\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10246,7 +10322,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Invalid country for Large Government Agency\",\n\"additionalDetails\": [ ]",
    "resolution": ""
@@ -10260,7 +10338,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v3/customers",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Market subsegment not allowed for Large Government Agency\",\n\"additionalDetails\": []",
    "resolution": ""
@@ -10274,7 +10354,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "PATCH /v3/customers/{customer-id}\nPOST v2/orders",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "400 BAD_REQUEST\n“message”: “This offer is not allowed for Large Government Agency",
    "resolution": ""
@@ -10288,7 +10370,9 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "PATCH /v3/customers/{customer-id}\nPOST v2/orders",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "400 BAD_REQUEST\n“message”: “Invalid quantity for Large Government Agency \"",
    "resolution": ""
@@ -10302,7 +10386,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "POST /v2/orders",
+   "endpoints": [],
    "http_status": "",
    "response": "400 BAD REQUEST\n\"message\": \"Customer is not eligible to purchase the Offer ID\",\n\"additionalDetails\": [\n\"Reason: Not an LGA Customer\" ]",
    "resolution": ""
@@ -10317,7 +10401,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10332,7 +10416,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10347,7 +10431,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10362,7 +10446,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10377,7 +10461,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10392,7 +10476,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10407,7 +10491,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10422,7 +10506,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10437,7 +10523,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10452,7 +10540,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10467,7 +10557,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -10482,7 +10574,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10497,7 +10591,10 @@
    ],
    "parent_code": "",
    "operations": "Create Customer, Update Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers",
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10512,7 +10609,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10526,7 +10625,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10540,7 +10641,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10554,7 +10657,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10568,7 +10673,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10582,7 +10689,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10596,7 +10705,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order.",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10610,7 +10721,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order, Preview Revert Switch, Create Revert Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10626,7 +10739,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "lineItems.quantity ≠ cancellingItems.quantity.\nEnsure quantities match exactly."
@@ -10642,7 +10755,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Invalid switch path.\nVerify path exists with GET switch-paths API."
@@ -10658,7 +10771,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Switch quantity > subscription quantity.\nCheck subscription currentQuantity."
@@ -10674,7 +10787,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "More than 1 line item.\nUse single line item only."
@@ -10690,7 +10803,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "extLineItemNumber ≠ referenceLineItemNumber.\nSet both to 1."
@@ -10706,7 +10819,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "High Growth Offer restrictions, net refund scenario, or restricted product.\nCheck product eligibility and pricing."
@@ -10722,7 +10835,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Subscription expired/canceled.\nVerify subscription status."
@@ -10739,7 +10852,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10756,7 +10869,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10773,7 +10886,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10790,7 +10903,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -10804,7 +10917,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Recommendations",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/recommendations"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10818,7 +10933,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Recommendations",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/recommendations"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10832,7 +10949,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "401",
    "response": "",
    "resolution": ""
@@ -10846,7 +10963,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "403",
    "response": "",
    "resolution": ""
@@ -10860,7 +10977,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "429",
    "response": "",
    "resolution": ""
@@ -10876,7 +10993,9 @@
    ],
    "parent_code": "",
    "operations": "Create Reseller Account",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/resellers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10892,7 +11011,12 @@
    ],
    "parent_code": "",
    "operations": "Create Customer Account, Get Reseller Account, Update Reseller Account, Reseller Change Preview, Reseller Change Commit",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers",
+    "GET /v3/resellers/{reseller-id}",
+    "PATCH /v3/resellers/{reseller-id}",
+    "POST /v3/transfers"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -10908,7 +11032,12 @@
    ],
    "parent_code": "",
    "operations": "Get Customer Account, Update Customer Account, Get Order History, Get All Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/customers/{customer-id}",
+    "PATCH /v3/customers/{customer-id}",
+    "GET /v3/customers/{customer-id}/orders",
+    "GET /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -10924,7 +11053,16 @@
    ],
    "parent_code": "",
    "operations": "Create Reseller, Update Reseller, Create Customer, Update Customer, Create Order, Update Subscription Auto-Renewal, Create report, List reports",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/resellers",
+    "PATCH /v3/resellers/{reseller-id}",
+    "POST /v3/customers",
+    "PATCH /v3/customers/{customer-id}",
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/reports",
+    "GET /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10940,7 +11078,12 @@
    ],
    "parent_code": "",
    "operations": "Create Reseller, Update Reseller, Create Customer, Update Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/resellers",
+    "PATCH /v3/resellers/{reseller-id}",
+    "POST /v3/customers",
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10956,7 +11099,12 @@
    ],
    "parent_code": "",
    "operations": "Update Customer, Update Reseller, Cancel Order, Update Subscription Auto-Renewal",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}",
+    "PATCH /v3/resellers/{reseller-id}",
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10972,7 +11120,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -10988,7 +11138,9 @@
    ],
    "parent_code": "",
    "operations": "All (except for GETs)",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11004,7 +11156,7 @@
    ],
    "parent_code": "",
    "operations": "Deprecated",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11020,7 +11172,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "500",
    "response": "",
    "resolution": ""
@@ -11036,7 +11190,10 @@
    ],
    "parent_code": "",
    "operations": "Update Reseller, Update Customer",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/resellers/{reseller-id}",
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11052,7 +11209,9 @@
    ],
    "parent_code": "",
    "operations": "Create Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11068,7 +11227,9 @@
    ],
    "parent_code": "",
    "operations": "Create Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11084,7 +11245,9 @@
    ],
    "parent_code": "",
    "operations": "Reseller Change Preview, Reseller Change Commit",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/transfers"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -11100,7 +11263,9 @@
    ],
    "parent_code": "",
    "operations": "Reseller Change Preview, Reseller Change Commit",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/transfers"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -11116,7 +11281,9 @@
    ],
    "parent_code": "",
    "operations": "Reseller Change Preview, Reseller Change Commit",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11132,7 +11299,9 @@
    ],
    "parent_code": "",
    "operations": "Get Order History (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11148,7 +11317,9 @@
    ],
    "parent_code": "",
    "operations": "Get Order History (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11164,7 +11335,10 @@
    ],
    "parent_code": "",
    "operations": "Reseller Change Preview, Reseller Change Commit, Update Reseller",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/transfers",
+    "PATCH /v3/resellers/{reseller-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11180,7 +11354,12 @@
    ],
    "parent_code": "",
    "operations": "Update Customer, Reseller Change Commit, Create Deployment, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}",
+    "POST /v3/transfers",
+    "POST /v3/customers/{customer-id}/deployments",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11196,7 +11375,12 @@
    ],
    "parent_code": "",
    "operations": "Update Customer, Reseller Change Commit, Create Deployment, Create order",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}",
+    "POST /v3/transfers",
+    "POST /v3/customers/{customer-id}/deployments",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11212,7 +11396,9 @@
    ],
    "parent_code": "",
    "operations": "Create Deployment",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/deployments"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11228,7 +11414,10 @@
    ],
    "parent_code": "",
    "operations": "Update Customer, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11244,7 +11433,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11260,7 +11451,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11276,7 +11469,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11292,7 +11487,9 @@
    ],
    "parent_code": "",
    "operations": "Fetch Price Lists",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/pricelist"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -11308,7 +11505,11 @@
    ],
    "parent_code": "",
    "operations": "Create report, Get report status, List reports",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/reports",
+    "GET /v3/reports/{report-id}",
+    "GET /v3/reports"
+   ],
    "http_status": "503",
    "response": "",
    "resolution": ""
@@ -11324,7 +11525,9 @@
    ],
    "parent_code": "",
    "operations": "Get Flexible Discounts",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/flex-discounts"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11340,7 +11543,9 @@
    ],
    "parent_code": "",
    "operations": "Get report status",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/reports/{report-id}"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -11356,7 +11561,10 @@
    ],
    "parent_code": "",
    "operations": "Get Order Details, Cancel Order",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/customers/{customer-id}/orders/{order-id}",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -11372,7 +11580,9 @@
    ],
    "parent_code": "",
    "operations": "Cancel Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11388,7 +11598,9 @@
    ],
    "parent_code": "",
    "operations": "Cancel Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11404,7 +11616,9 @@
    ],
    "parent_code": "",
    "operations": "Cancel Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11420,7 +11634,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11436,7 +11652,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11452,7 +11670,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11468,7 +11688,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11484,7 +11706,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11500,7 +11724,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11516,7 +11742,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11532,7 +11760,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11548,7 +11778,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order, Create Reseller, Create Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "POST /v3/resellers",
+    "POST /v3/customers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11564,7 +11798,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11580,7 +11816,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11596,7 +11834,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11612,7 +11852,9 @@
    ],
    "parent_code": "",
    "operations": "Create Return Order (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11628,7 +11870,9 @@
    ],
    "parent_code": "",
    "operations": "Create Return Order (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11644,7 +11888,9 @@
    ],
    "parent_code": "",
    "operations": "Create Return Order (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11660,7 +11906,9 @@
    ],
    "parent_code": "",
    "operations": "Create Return Order (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11676,7 +11924,9 @@
    ],
    "parent_code": "",
    "operations": "Create Return Order (V3)",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11692,7 +11942,12 @@
    ],
    "parent_code": "",
    "operations": "Create Reseller, Update Reseller, Create Customer, Update Customer",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/resellers",
+    "PATCH /v3/resellers/{reseller-id}",
+    "POST /v3/customers",
+    "PATCH /v3/customers/{customer-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11708,7 +11963,9 @@
    ],
    "parent_code": "",
    "operations": "Create PREVIEW_RENEWAL Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11724,7 +11981,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11740,7 +11999,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -11756,7 +12017,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11772,7 +12035,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11788,7 +12053,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order\nPreview Order\nUpdate Subscription\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11804,7 +12073,9 @@
    ],
    "parent_code": "",
    "operations": "Get Flexible Discounts",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/flex-discounts"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11820,7 +12091,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order\nPreview Order\nUpdate Subscription\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11836,7 +12111,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order\nPreview Order\nUpdate Subscription\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11852,7 +12131,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order\nPreview Order\nUpdate Subscription\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11868,7 +12151,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order\nPreview Order\nUpdate Subscription\nCreate Subscription",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/subscriptions"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11884,7 +12171,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Order, Preview Renewal",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11900,7 +12189,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11916,7 +12207,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11932,7 +12225,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11948,7 +12243,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order.",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11964,7 +12261,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11980,7 +12279,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Switch Order, Create Switch Order.",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -11996,7 +12297,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Renewal Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12012,7 +12315,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Order, Preview Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12028,7 +12333,11 @@
    ],
    "parent_code": "",
    "operations": "Get Subscription Details, Update Subscription Auto-Renewal, Preview Switch Order, Create Switch Order, Preview Revert Switch, Create Revert Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "404",
    "response": "",
    "resolution": ""
@@ -12044,7 +12353,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscription Auto-Renewal",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12060,7 +12371,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12076,7 +12387,7 @@
    ],
    "parent_code": "",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12092,7 +12403,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscription Auto-Renewal",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12108,7 +12421,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscription Auto-Renewal",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12124,7 +12439,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Renewal Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12140,7 +12457,9 @@
    ],
    "parent_code": "",
    "operations": "Renewal Order attempted 30 days after Anniversary Date",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "",
    "response": "",
    "resolution": ""
@@ -12156,7 +12475,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order, Create Switch Order, Revert Switch Order, Preview Switch Order, Preview Revert Switch",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12172,7 +12493,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Renewal Order, Preview Switch Order, Create Switch Order, Preview Revert Switch Order, Create Revert Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12188,7 +12511,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal Order, Create Renewal Order)`",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12204,7 +12529,9 @@
    ],
    "parent_code": "",
    "operations": "All [Adobe I/O]",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "403",
    "response": "",
    "resolution": ""
@@ -12220,7 +12547,9 @@
    ],
    "parent_code": "",
    "operations": "All [Adobe I/O]",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "401",
    "response": "",
    "resolution": ""
@@ -12236,7 +12565,9 @@
    ],
    "parent_code": "",
    "operations": "All [Adobe I/O]",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "403",
    "response": "",
    "resolution": ""
@@ -12252,7 +12583,9 @@
    ],
    "parent_code": "",
    "operations": "All [Adobe I/O]",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "429",
    "response": "",
    "resolution": ""
@@ -12268,7 +12601,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12284,7 +12619,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12300,7 +12637,9 @@
    ],
    "parent_code": "",
    "operations": "All",
-   "endpoint": "",
+   "endpoints": [
+    "*"
+   ],
    "http_status": "403",
    "response": "",
    "resolution": ""
@@ -12316,7 +12655,11 @@
    ],
    "parent_code": "",
    "operations": "Transfer Subscriptions, Create Order (Only For Manual Renewal), Cancel Order, Create report",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/memberships/{membership-id}/transfers",
+    "POST /v3/customers/{customer-id}/orders",
+    "POST /v3/reports"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12332,7 +12675,10 @@
    ],
    "parent_code": "",
    "operations": "Preview Offers, Transfer Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/memberships/{membership-id}/offers",
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12348,7 +12694,9 @@
    ],
    "parent_code": "",
    "operations": "Get Transfer Details",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/memberships/{membership-id}/transfers/{transfer-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12364,7 +12712,10 @@
    ],
    "parent_code": "",
    "operations": "Preview Offers, Transfer Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/memberships/{membership-id}/offers",
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12380,7 +12731,10 @@
    ],
    "parent_code": "",
    "operations": "Preview Offers, Transfer Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/memberships/{membership-id}/offers",
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12396,7 +12750,9 @@
    ],
    "parent_code": "",
    "operations": "Transfer Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12412,7 +12768,10 @@
    ],
    "parent_code": "",
    "operations": "Preview Offers, Transfer Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/memberships/{membership-id}/offers",
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12428,7 +12787,10 @@
    ],
    "parent_code": "",
    "operations": "Preview Offers, Transfer Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/memberships/{membership-id}/offers",
+    "POST /v3/memberships/{membership-id}/transfers"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12444,7 +12806,11 @@
    ],
    "parent_code": "",
    "operations": "Create Order, Fetch Price List, Update Reseller",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders",
+    "POST /v3/pricelist",
+    "PATCH /v3/resellers/{reseller-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12460,7 +12826,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12476,7 +12844,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12492,7 +12862,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12508,7 +12880,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12524,7 +12898,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12540,7 +12916,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12556,7 +12934,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12572,7 +12952,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12588,7 +12970,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400\nDescription: When the customer is opting for same MOQ offer in the new 3YC term.",
    "response": "",
    "resolution": ""
@@ -12604,7 +12988,9 @@
    ],
    "parent_code": "",
    "operations": "Return Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400\nDescription: When the customer is trying to cancel the MOQ offer quantity that results in pushing the remaining qty below the MOQ offer quantity.",
    "response": "",
    "resolution": ""
@@ -12620,7 +13006,9 @@
    ],
    "parent_code": "",
    "operations": "Update Subscriptions",
-   "endpoint": "",
+   "endpoints": [
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}"
+   ],
    "http_status": "400\nDescription: When the customer is trying to turn off autorenewal for an MOQ offer.",
    "response": "",
    "resolution": ""
@@ -12636,7 +13024,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12652,7 +13042,11 @@
    ],
    "parent_code": "",
    "operations": "Fetch Recommendations\nGet Order\nPreview Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/recommendations",
+    "GET /v3/customers/{customer-id}/orders/{order-id}",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12668,7 +13062,11 @@
    ],
    "parent_code": "",
    "operations": "Fetch Recommendations\nGet Order\nPreview Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/recommendations",
+    "GET /v3/customers/{customer-id}/orders/{order-id}",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400",
    "response": "",
    "resolution": ""
@@ -12683,7 +13081,7 @@
    ],
    "parent_code": "2127",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Use REVERT_SWITCH instead."
@@ -12698,7 +13096,7 @@
    ],
    "parent_code": "2127",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Modify the return quantity so that the remaining quantity does not fall below the minimum committed quantity."
@@ -12713,7 +13111,7 @@
    ],
    "parent_code": "2127",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Remove Switch Plan orders, Stock Credit Packs, Acrobat license packs, MOQ offers, or consumables such as Sign transactions from the partial return."
@@ -12728,7 +13126,7 @@
    ],
    "parent_code": "2129",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Try removing the incompatible line item and placing the order again"
@@ -12743,7 +13141,7 @@
    ],
    "parent_code": "2129",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Try placing the order again with the base product included."
@@ -12758,7 +13156,7 @@
    ],
    "parent_code": "2129",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Order cannot be returned if the transactions are consumed."
@@ -12773,7 +13171,7 @@
    ],
    "parent_code": "2129",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Ensure the correct offer is used for the customer and reseller’s market segment."
@@ -12788,7 +13186,7 @@
    ],
    "parent_code": "2129",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Retry order placement with a qualifying product."
@@ -12803,7 +13201,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer is in the required commitment status and that the number of seats being migrated meets the minimum percentage required for the discount."
@@ -12818,7 +13216,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer account is in the required commitment status before applying the discount."
@@ -12833,7 +13231,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer is in the required commitment status and that the committed license quantity meets the minimum requirement for the discount."
@@ -12848,7 +13246,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the customer account is in the required commitment status before applying the discount and that the customer is eligible to use the discount."
@@ -12863,7 +13261,7 @@
    ],
    "parent_code": "2141",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Verify that the number of seats being upgraded meets the minimum percentage required for the discount before applying the discount code."
@@ -12878,7 +13276,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Try a distributor in a different region or wait until the distributor supports customer’s country."
@@ -12893,7 +13291,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Try a different distributor that supports customer’s market segment or wait for a VIPMP change to allow the market segment."
@@ -12908,7 +13306,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Wait for terms to be supported by VIPMP or wait until current term ends."
@@ -12923,7 +13321,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Open PAs must be canceled/returned if possible, or converted to order and paid for.\nCan also be bypassed with the expire-open-pas query parameter"
@@ -12938,7 +13336,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Customer must set up an administrator to accept VIP contract."
@@ -12953,7 +13351,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Customer must either renew all active licenses or wait until their anniversary date."
@@ -12968,7 +13366,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Wait until return window has closed (14 days after last order).\nIt can also be bypassed with ignore-order-return query parameter."
@@ -12983,7 +13381,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Wait for products to be supported in VIPMP."
@@ -12998,7 +13396,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Customer must pay for all orders. If they have not received an invoice, then the customer needs to contact Adobe."
@@ -13013,7 +13411,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Customer must pay for open invoice(s)."
@@ -13028,7 +13426,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Wait for the Linked Membership transfer capability to be supported."
@@ -13043,7 +13441,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13058,7 +13456,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Customer must either renew all active licenses or wait until their anniversary date."
@@ -13073,7 +13471,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13088,7 +13486,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13103,7 +13501,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13118,7 +13516,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13133,7 +13531,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Wait for the Group Owner to migrate first"
@@ -13148,7 +13546,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13163,7 +13561,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13178,7 +13576,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13193,7 +13591,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13208,7 +13606,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13223,7 +13621,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13238,7 +13636,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13253,7 +13651,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13268,7 +13666,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance"
@@ -13283,7 +13681,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Reach out to support for assistance."
@@ -13298,7 +13696,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "Login to the Admin Console and Accept the T&C"
@@ -13313,7 +13711,7 @@
    ],
    "parent_code": "5117",
    "operations": "",
-   "endpoint": "",
+   "endpoints": [],
    "http_status": "",
    "response": "",
    "resolution": "This is not a traditional VIP Indirect contract, so migration is currently not supported. For any escalations or concerns, partners should reach out to their Account Manager for further assistance."
@@ -13327,7 +13725,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Renewal Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400 – BAD_REQUEST",
    "response": "",
    "resolution": "Raised when a RENEWAL request is submitted but there are no eligible subscriptions remaining to renew."
@@ -13341,7 +13741,11 @@
    ],
    "parent_code": "",
    "operations": "Get Subscription Details, Update Subscription Auto-Renewal, Preview Switch Order, Create Switch Order, Preview Revert Switch, Create Revert Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "GET /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "PATCH /v3/customers/{customer-id}/subscriptions/{subscription-id}",
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400 – BAD_REQUEST",
    "response": "",
    "resolution": "Raised when the provided customerId or subscriptionId does not correspond to a valid or active record."
@@ -13355,7 +13759,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Renewal Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400 – BAD_REQUEST",
    "response": "",
    "resolution": "Raised when a RENEWAL request includes a partially renewed existing subscription combined with another line item (either fully renewed or a new product license). Existing licenses must be fully renewed to current term quantity before being combined in the same order."
@@ -13369,7 +13775,9 @@
    ],
    "parent_code": "",
    "operations": "Create Order, Create Switch Order, Revert Switch Order, Preview Switch Order, Preview Revert Switch",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400 – BAD_REQUEST",
    "response": "",
    "resolution": "Raised when a restricted order type is submitted while an Early Renewal is already in progress for the same contract."
@@ -13383,7 +13791,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal, Create Renewal Order, Preview Switch Order, Create Switch Order, Preview Revert Switch Order, Create Revert Switch Order",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400 – BAD_REQUEST",
    "response": "",
    "resolution": "Raised when the product included in the request is not eligible for the specified order type."
@@ -13397,7 +13807,9 @@
    ],
    "parent_code": "",
    "operations": "Preview Renewal Order, Create Renewal Order)`",
-   "endpoint": "",
+   "endpoints": [
+    "POST /v3/customers/{customer-id}/orders"
+   ],
    "http_status": "400 – BAD_REQUEST",
    "response": "",
    "resolution": "Raised when a customer under a 3-year commitment (3YC) attempts Early Renewal during the final term without recommitting."
@@ -13905,6 +14317,566 @@
    "title": "Adobe Instant Deal Registration",
    "body": "**Expected release:** January 2027\n\n**Important:** The Adobe Instant Deal Registration program is currently under review, and the API documentation may be subject to change. Existing API documentation and Sandbox access will remain available. However, partners are recommended to pause any ongoing integration development and defer new integration work until further guidance is provided.\n\nAdobe Instant Deal Registration is an automatically applied, codeless reseller credits, removing the need for a manual registration step on qualifying orders. There is no code to request, submit, or track. Partners see the instant deal registration amount directly in any qualifying orders and can view information on the deal through two discovery APIs. For more information see, [Adobe Instant Deal Registration overview](/vipmp/docs/instant-deal-registration).\n\n**What changed?**\n\n- The [Flexible Discounts](/vipmp/docs/flex-discounts/apis#get-flexible-discounts) API introduces a `DEAL_REGISTRATION` discovery category that provides descriptive details, validity dates, status, qualification criteria, and instant deal registration outcomes without exposing a code or identifier. Partners must explicitly request this category during discovery.\n- The [Recommendations](/vipmp/docs/recommendations/apis#fetch-recommendations) API introduces the `includeDealRegistrations` request parameter. The value defaults to `false`. When set to true, the response includes a `discounts.dealRegistrations` section and prioritizes opportunities whose eligible products intersect with products already owned by the customer.\n- Preview Order, Create Order, Get Order, Get Order History, Preview Renewal, and Return responses include `isDealRegistered` when Instant Deal Registration was auto-injected for a line item. The field value indicates whether the deal registration amount was successfully applied.\n- For requests with `fetch-price=true`, qualifying line items include per-unit `earnedDealRegPerUnit` and line item-total `earnedDealRegAmount`; `pricingSummary` includes the aggregated `totalEarnedDealRegAmount`.\n\nFor more information, see [Discover and verify Adobe Instant Deal Registration using APIs](/vipmp/docs/instant-deal-registration/apis).\n\n**Why it matters**\n\nPartners can identify Instant Deal Registration opportunities in advance through Order Preview, Get Recommendations, or the Flexible Discounts API. When a qualifying order is placed, the applicable deal registration amount is applied automatically and is reflected immediately in the order results.\n\nUnlike a traditional deal registration rebate, the deal registration amount appears as an upfront line item in the recon file, reported separately from `lineItemPartnerPrice`, `discountedPartnerPrice`, and `totalLineItemPartnerPrice`.\n\n**Partner actions**\n\n| Action | Details |\n|---|---|\n| Parse the line item-level application result | If `isDealRegistered` is `true`, the deal registration amount was applied. If it is `false`, Instant Deal Registration was not applied to the line item. |\n| Keep deal registration amounts separate from partner price | Treat `earnedDealRegPerUnit`, `earnedDealRegAmount`, and `totalEarnedDealRegAmount` as credits, not reductions to existing partner-price fields. |\n| Update recommendation requests where needed | Set `includeDealRegistrations` to `true` only when Adobe Instant Deal Registration recommendations are required. Never expect or submit a code or ID. |\n| Test affected API surfaces | Validate discovery and application of instant deal registration in APIs such as Flexible Discount, Recommendations, Preview Order, Create Order, Get Order, Get Order History, Preview Renewal, and Return in Sandbox. |\n\n### Testing Adobe Instant Deal Registration in Sandbox\n\nSandbox provides predefined scenarios that simulate both qualifying and non-qualifying Instant Deal Registration outcomes while remaining contract-compatible with production responses. See [Test Adobe Instant Deal Registration in Sandbox](/vipmp/sandbox/sandbox-portal/instant-deal-registration).",
    "page": "/vipmp/docs/release-notes/upcoming-releases"
+  }
+ ],
+ "request_examples": [
+  {
+   "method": "POST",
+   "path": "/v3/customers",
+   "page": "/vipmp/docs/customer-account/create-customer-account",
+   "section": [
+    "Create customer account",
+    "Request Body"
+   ],
+   "body": "{\n  \"resellerId\": \"5556667778\",\n  \"externalReferenceId\": \"342\",\n  \"companyProfile\": {\n    \"companyName\": \"Fairmont\",\n    \"preferredLanguage\": \"en-US\",\n    \"marketSegment\": \"EDU\",\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    },\n    \"contacts\": [\n      {\n        \"firstName\": \"Donald\",\n        \"lastName\": \"Duck\",\n        \"email\": \"donald@duck.com\",\n        \"phoneNumber\": \"408-123-4567\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/customer-account/high-growth-apis",
+   "section": [
+    "Manage High Growth Offers through APIs",
+    "Preview renewal offers",
+    "Request body"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_RENEWAL\"\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/subscriptions/{subscription-id}",
+   "page": "/vipmp/docs/customer-account/high-growth-apis",
+   "section": [
+    "Manage High Growth Offers through APIs",
+    "Update subscription",
+    "Request body"
+   ],
+   "body": "{\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"renewalQuantity\": 100,\n    \"renewalCode\": \"MOQ_100\"\n  }\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/subscriptions/{subscription-id}",
+   "page": "/vipmp/docs/customer-account/high-growth-apis",
+   "section": [
+    "Manage High Growth Offers through APIs",
+    "Update subscription",
+    "HTTP status codes",
+    "Sample request and response with query parameter"
+   ],
+   "body": "{\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"renewalQuantity\": 25\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/subscriptions",
+   "page": "/vipmp/docs/customer-account/high-growth-apis",
+   "section": [
+    "Manage High Growth Offers through APIs",
+    "Create subscription",
+    "Request body"
+   ],
+   "body": "{\n  \"offerId\": \"65322651CA14X12\",\n  \"autoRenewal\": {\n    \"renewalQuantity\": 100,\n    \"renewalCode\": \"MOQ_100\"\n  }\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}",
+   "page": "/vipmp/docs/customer-account/update-customer-account",
+   "section": [
+    "Update customer account",
+    "Request Body"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"99999\",\n  \"globalSalesEnabled\": true,\n  \"linkedMembership\": {\n    \"type\": \"STANDARD\",\n    \"name\": \"This is the Group Created for 1005516130\"\n  },\n  \"companyProfile\": {\n    \"companyName\": \"Fairmont\",\n    \"preferredLanguage\": \"en-US\",\n    \"marketSegment\": \"COM\",\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    },\n    \"contacts\": [\n      {\n        \"firstName\": \"Mickey\",\n        \"lastName\": \"Mouse\",\n        \"email\": \"mickey@mouse.com\",\n        \"phoneNumber\": \"408-123-4567\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/reports",
+   "page": "/vipmp/docs/data-exports/apis",
+   "section": [
+    "Manage data exports using APIs",
+    "Create report",
+    "Request body"
+   ],
+   "body": "{\n  \"scope\": {\n    \"level\": \"reseller\",\n    \"ids\": [\n      \"R123\"\n    ]\n  },\n  \"datasets\": [\n    {\n      \"dataset\": \"propensity\",\n      \"type\": \"churn\",\n      \"filters\": {\n        \"probability\": [\n          \"HIGH\"\n        ]\n      }\n    }\n  ],\n  \"format\": \"csv\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/deployments",
+   "page": "/vipmp/docs/deployment-management/create-deployment",
+   "section": [
+    "Create deployments",
+    "Request Body"
+   ],
+   "body": "{\n  \"companyProfile\": {\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    }\n  }\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/deployments/{deployment-id}",
+   "page": "/vipmp/docs/deployment-management/update-deployment",
+   "section": [
+    "Update a deployment of customer",
+    "Request Body"
+   ],
+   "body": "{\n  \"status\": \"1004\",\n  \"companyProfile\": {\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    }\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/flex-discounts/apis",
+   "section": [
+    "Manage Flexible Discounts using APIs",
+    "Create Order and Preview Order",
+    "Request Body"
+   ],
+   "body": "{\n  \"orderType\": \"NEW\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"80004567CA01A12\",\n      \"quantity\": 1,\n      \"currencyCode\": \"USD\",\n      \"flexDiscountCodes\": [\n        \"SUMMER_SALE_123\"\n      ]\n    },\n    {\n      \"extLineItemNumber\": 2,\n      \"offerId\": \"80004561CA02A12\",\n      \"quantity\": 11,\n      \"currencyCode\": \"USD\",\n      \"flexDiscountCodes\": [\n        \"WINTER_SALE_123\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/flex-discounts/apis",
+   "section": [
+    "Manage Flexible Discounts using APIs",
+    "Preview renewal with flexible discount code",
+    "Preview automated renewal"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_RENEWAL\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/flex-discounts/apis",
+   "section": [
+    "Manage Flexible Discounts using APIs",
+    "Preview renewal with flexible discount code",
+    "Manual Preview Renewal Order with flexible discount code"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_RENEWAL\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"80004567CA01A12\",\n      \"quantity\": 1,\n      \"currencyCode\": \"USD\",\n      \"subscriptionId\": \" e0b170437c4e96ac5428364f674dffNA\",\n      \"flexDiscountCodes\": [\n        \"ABCD-XV54-HG34-78YT\"\n      ]\n    },\n    {\n      \"extLineItemNumber\": 2,\n      \"offerId\": \"80004561CA02A12\",\n      \"quantity\": 11,\n      \"currencyCode\": \"USD\",\n      \"subscriptionId\": \" fff170437c4e96ac5428364f674dfggg\",\n      \"flexDiscountCodes\": [\n        \"ABCD-XV54-HG34-78YT\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/flex-discounts/apis",
+   "section": [
+    "Manage Flexible Discounts using APIs",
+    "Apply flexible discounts when placing manual renewal orders"
+   ],
+   "body": "{\n  \"orderType\": \"RENEWAL\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"80004567EA01A12\",\n      \"subscriptionId\": \" e0b170437c4e96ac5428364f674dffNA \",\n      \"flexDiscountCodes\": [\n        \"SUMMER_SALE_12\"\n      ],\n      \"quantity\": 1\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/subscriptions",
+   "page": "/vipmp/docs/flex-discounts/apis",
+   "section": [
+    "Manage Flexible Discounts using APIs",
+    "Apply flexible discounts on subscriptions and Switch plan",
+    "Create a scheduled subscription with flexible discount",
+    "Request"
+   ],
+   "body": "{\n  \"offerId\": \"65304470CA01012\",\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"renewalQuantity\": 100,\n    \"flexDiscountCodes\": [\n      \"ABCD-XV54-HG34-78YT\"\n    ]\n  }\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/subscriptions/{subscription-id}",
+   "page": "/vipmp/docs/flex-discounts/apis",
+   "section": [
+    "Manage Flexible Discounts using APIs",
+    "Apply flexible discounts on subscriptions and Switch plan",
+    "Update a subscription with flexible discount code",
+    "Request"
+   ],
+   "body": "{\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"flexDiscountCodes\": [\n      \"ABCD-XV54-HG34-78YT\"\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/recommendations",
+   "page": "/vipmp/docs/instant-deal-registration/apis",
+   "section": [
+    "Discover and verify Adobe Instant Deal Registration using APIs",
+    "Discover using the Recommendations API"
+   ],
+   "body": "{\n  \"recommendationContext\": \"GENERIC\",\n  \"customerId\": \"{{customerId}}\",\n  \"country\": \"US\",\n  \"language\": \"MULT\",\n  \"includeDealRegistrations\": true\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/subscriptions/{subscription-id}",
+   "page": "/vipmp/docs/lga/convert",
+   "section": [
+    "Convert an existing government customer to LGA"
+   ],
+   "body": "{\n  \"autoRenewal\": {\n    \"enabled\": false,\n    \"renewalQuantity\": 7\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers",
+   "page": "/vipmp/docs/lga/create",
+   "section": [
+    "Create an LGA customer",
+    "APIs to create and manage an LGA customer",
+    "1. Create an LGA customer",
+    "Request"
+   ],
+   "body": "{\n  \"resellerId\": \"5556667778\",\n  \"externalReferenceId\": \"342\",\n  \"companyProfile\": {\n    \"companyName\": \"Fairmont\",\n    \"preferredLanguage\": \"en-US\",\n    \"marketSegment\": \"GOV\",\n    \"marketSubSegments\": [\n      \"FEDERAL\"\n    ],\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    },\n    \"contacts\": [\n      {\n        \"firstName\": \"Donald\",\n        \"lastName\": \"Duck\",\n        \"email\": \"donald@duck.com\",\n        \"phoneNumber\": \"408-123-4567\"\n      }\n    ]\n  },\n  \"benefits\": [\n    {\n      \"type\": \"LARGE_GOVERNMENT_AGENCY\"\n    }\n  ]\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}",
+   "page": "/vipmp/docs/lga/create",
+   "section": [
+    "Create an LGA customer",
+    "APIs to create and manage an LGA customer",
+    "5. Create a new Linked Membership for LGA customers",
+    "Request Body"
+   ],
+   "body": "{\n  \"linkedMembership\": {\n    \"type\": \"STANDARD\",\n    \"name\": \"This is the LM Created for 1005516130\"\n  },\n  \"companyProfile\": {\n    \"companyName\": \"Test Customer 33a0e0bc-e38f-4b65-a5a2-8ccad6ea0e8\",\n    \"preferredLanguage\": \"en-US\",\n    \"marketSegment\": \"GOV\",\n    \"marketSubSegments\": [\n      \"FEDERAL\"\n    ],\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"345 Park Ave\",\n      \"addressLine2\": \"\",\n      \"postalCode\": \"95110\",\n      \"phoneNumber\": \"\"\n    },\n    \"contacts\": [\n      {\n        \"firstName\": \"David\",\n        \"lastName\": \"John\",\n        \"email\": \"dave.j+LM-3YC-23@adobetest.com\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/pricelist",
+   "page": "/vipmp/docs/manage-pricing",
+   "section": [
+    "Access Price Lists",
+    "Request",
+    "Request body"
+   ],
+   "body": "{\n  \"region\": \"NA\",\n  \"marketSegment\": \"GOV\",\n  \"priceListType\": \"3YC\",\n  \"currency\": \"USD\",\n  \"priceListMonth\": \"202601\",\n  \"filters\": {\n    \"offerId\": \"30001475CC01A12\"\n  },\n  \"includeOfferAttributes\": [\n    \"productFamily\",\n    \"productType\",\n    \"productTypeDetail\",\n    \"operatingSystem\",\n    \"language\",\n    \"version\",\n    \"users\",\n    \"metric\",\n    \"bridge\",\n    \"partNumber\",\n    \"acdIndicator\",\n    \"acdEffectiveDate\",\n    \"levelDetails\",\n    \"firstOrderDate\",\n    \"lastOrderDate\",\n    \"partnerPrice\",\n    \"estimatedStreetPrice\",\n    \"discountCode\",\n    \"estimatedShipDate\",\n    \"publicAnnounceDate\",\n    \"rmaRequestDeadline\",\n    \"acdDescription\",\n    \"pool\",\n    \"duration\",\n    \"additionalDetail\"\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/pricelist",
+   "page": "/vipmp/docs/manage-pricing",
+   "section": [
+    "Access Price Lists",
+    "Local currency support",
+    "Request country-specific prices"
+   ],
+   "body": "{\n  \"region\": \"TR\",\n  \"marketSegment\": \"COM\",\n  \"priceListType\": \"STANDARD\",\n  \"currency\": \"USD\",\n  \"priceListMonth\": \"202610\",\n  \"filters\": {\n    \"offerId\": \"65324779CA01A12\"\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/mid-term/apis",
+   "section": [
+    "Manage mid-term upgrades through APIs",
+    "Discover upgrade path",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/mid-term/apis",
+   "section": [
+    "Manage mid-term upgrades through APIs",
+    "Apply switch plan",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/mid-term/apis",
+   "section": [
+    "Manage mid-term upgrades through APIs",
+    "Revert Switch Order",
+    "Preview Revert Switch",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_REVERT_SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"referenceOrderId\": \"987654334\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/mid-term/apis",
+   "section": [
+    "Manage mid-term upgrades through APIs",
+    "Revert Switch Order",
+    "Revert Switch Order",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"REVERT_SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"referenceOrderId\": \"987654334\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/migration/migrate-hvd",
+   "section": [
+    "Migrate High Volume Discount customers from VIP to VIP Marketplace",
+    "HVD customer migration using API",
+    "3. Post migration steps",
+    "3.2 Preview Order"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 4,\n      \"offerId\": \"80004567EA01A12\",\n      \"quantity\": 1,\n      \"currencyCode\": \"USD\",\n      \"deploymentId\": \"12345\",\n      \"discountCode\": \"HVD_L18_PRE\"\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/migration/migrate-hvd",
+   "section": [
+    "Migrate High Volume Discount customers from VIP to VIP Marketplace",
+    "HVD customer migration using API",
+    "3. Post migration steps",
+    "3.3 Create Order"
+   ],
+   "body": "{\n  \"orderType\": \"NEW\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 4,\n      \"offerId\": \"80004567EA01A12\",\n      \"quantity\": 1,\n      \"currencyCode\": \"USD\",\n      \"deploymentId\": \"12345\",\n      \"discountCode\": \"HVD_L18_PRE\"\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/memberships/{membership-id}/transfers",
+   "page": "/vipmp/docs/migration/transfer-subscription",
+   "section": [
+    "Transfer subscriptions",
+    "Request body"
+   ],
+   "body": "{\n  \"resellerId\": \"999888777\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/create-order",
+   "section": [
+    "Create order",
+    "Request body"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"orderType\": \"NEW | RETURN | PREVIEW | PREVIEW_RENEWAL | RENEWAL\",\n  \"referenceOrderId\": \"\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 4,\n      \"offerId\": \"80004567EA01A12\",\n      \"quantity\": 1,\n      \"currencyCode\": \"USD\",\n      \"deploymentId\": \"12345\",\n      \"discountCode\": \"HVD_L18_PRE\"\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Preview an order",
+    "Request"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"22739ace-0da5-41a4-b475-12f677a4cac\",\n  \"orderType\": \"PREVIEW\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"currencyCode\": \"USD\",\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"11073058CA01A12\",\n      \"quantity\": 10,\n      \"flexDiscountCodes\": [\n        \"BLACK_FRIDAY_10_PERCENT_OFF\"\n      ]\n    },\n    {\n      \"currencyCode\": \"USD\",\n      \"extLineItemNumber\": 2,\n      \"offerId\": \"69804578CA02A12\",\n      \"quantity\": 10,\n      \"flexDiscountCodes\": [\n        \"BLACK_FRIDAY_20_DOLLAR_OFF\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Preview an order",
+    "Pricing Summary (pricingSummary[])",
+    "Sample request and response for HVD customers"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 4,\n      \"offerId\": \"80004567EA01A12\",\n      \"quantity\": 1,\n      \"currencyCode\": \"USD\",\n      \"deploymentId\": \"12345\",\n      \"discountCode\": \"HVD_L18_PRE\"\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Preview renewal orders",
+    "Sample request"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_RENEWAL\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Preview renewal orders",
+    "Response",
+    "Sample request and response for HVD customers"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_RENEWAL\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Renewal orders",
+    "Sample request"
+   ],
+   "body": "{\n  \"orderType\": \"RENEWAL\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"80004567EA01A12\",\n      \"subscriptionId\": \" e0b170437c4e96ac5428364f674dffNA \",\n      \"quantity\": 1\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Order scenarios corresponding to mid-term upgrade",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15,\n      \"discountCode\": \"HVD_L17PRE\"\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"discountCode\": \"HVD_L17PRE\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Order scenarios corresponding to mid-term upgrade",
+    "Create switch order",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15,\n      \"discountCode\": \"HVD_L17PRE\"\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"discountCode\": \"HVD_L17PRE\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Order scenarios corresponding to mid-term upgrade",
+    "Preview Revert Switch Order",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"PREVIEW_REVERT_SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"referenceOrderId\": \"987654334\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15,\n      \"discountCode\": \"HVD_L17PRE\"\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"discountCode\": \"HVD_L17PRE\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/order-management/order-scenarios",
+   "section": [
+    "Order creation scenarios",
+    "Order scenarios corresponding to mid-term upgrade",
+    "Revert Switch Order",
+    "Request"
+   ],
+   "body": "{\n  \"orderType\": \"REVERT_SWITCH\",\n  \"currencyCode\": \"USD\",\n  \"referenceOrderId\": \"987654334\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65322651CA02A12\",\n      \"quantity\": 15,\n      \"discountCode\": \"HVD_L17PRE\"\n    }\n  ],\n  \"cancellingItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"referenceLineItemNumber\": 1,\n      \"subscriptionId\": \"abfb5a4cb14561879af7204c7daee1NA\",\n      \"discountCode\": \"HVD_L17PRE\",\n      \"quantity\": 15\n    }\n  ]\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/orders/{order-id}",
+   "page": "/vipmp/docs/order-management/update-order",
+   "section": [
+    "Update order",
+    "Request body"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"34567\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/recommendations/apis",
+   "section": [
+    "Manage Recommendations using APIs",
+    "Preview Order",
+    "Request body"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"{{externalReferenceId}}\",\n  \"orderType\": \"PREVIEW\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"65304479CA03A12\",\n      \"quantity\": 20,\n      \"currencyCode\": \"USD\",\n      \"deploymentId\": \"12345\"\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/recommendations/apis",
+   "section": [
+    "Manage Recommendations using APIs",
+    "Preview Order Renewal",
+    "Request body"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"{{externalReferenceId}}\",\n  \"referenceOrderId\": \"{{orderId}}\",\n  \"orderType\": \"PREVIEW_RENEWAL\",\n  \"currencyCode\": \"USD\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/orders",
+   "page": "/vipmp/docs/renewals/manual-renewals",
+   "section": [
+    "Manage manual renewals using APIs",
+    "Early renewals",
+    "Early renewal workflow using APIs",
+    "2. Create renewal order"
+   ],
+   "body": "{\n  \"orderType\": \"RENEWAL\",\n  \"externalReferenceId\": \"759\",\n  \"currencyCode\": \"USD\",\n  \"lineItems\": [\n    {\n      \"extLineItemNumber\": 1,\n      \"offerId\": \"80004567EA01A12\",\n      \"subscriptionId\": \"e0b170437c4e96ac5428364f674dffNA\",\n      \"quantity\": 10\n    }\n  ]\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/resellers",
+   "page": "/vipmp/docs/reseller-account/create-reseller-account",
+   "section": [
+    "Create a reseller account",
+    "Request body"
+   ],
+   "body": "{\n  \"distributorId\": \"345434543\",\n  \"externalReferenceId\": \"888\",\n  \"companyProfile\": {\n    \"companyName\": \"Fairmont\",\n    \"preferredLanguage\": \"en-US\",\n    \"marketSegments\": [\n      \"COM\",\n      \"EDU\"\n    ],\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    },\n    \"contacts\": [\n      {\n        \"firstName\": \"Mickey\",\n        \"lastName\": \"Mouse\",\n        \"email\": \"mickey@mouse.com\",\n        \"phoneNumber\": \"408-123-4567\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/resellers/{reseller-id}",
+   "page": "/vipmp/docs/reseller-account/update-reseller-account",
+   "section": [
+    "Update a reseller account",
+    "Request body"
+   ],
+   "body": "{\n  \"externalReferenceId\": \"999\",\n  \"companyProfile\": {\n    \"companyName\": \"Fairmont\",\n    \"preferredLanguage\": \"en-US\",\n    \"marketSegments\": [\n      \"COM\",\n      \"EDU\"\n    ],\n    \"address\": {\n      \"country\": \"US\",\n      \"region\": \"CA\",\n      \"city\": \"San Jose\",\n      \"addressLine1\": \"200 Fairmont Ave\",\n      \"addressLine2\": \"Apt 123\",\n      \"postalCode\": \"95110-1234\",\n      \"phoneNumber\": \"800-123-4567\"\n    },\n    \"contacts\": [\n      {\n        \"firstName\": \"Mickey\",\n        \"lastName\": \"Mouse\",\n        \"email\": \"mickey@mouse.com\",\n        \"phoneNumber\": \"408-123-4567\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/transfers",
+   "page": "/vipmp/docs/reseller-change/commit-transfer",
+   "section": [
+    "Commit a reseller transfer",
+    "Request Body"
+   ],
+   "body": "{\n  \"type\": \"RESELLER_CHANGE\",\n  \"action\": \"COMMIT\",\n  \"approvalCode\": \"8318322\",\n  \"resellerId\": \"1000177552\",\n  \"requestedBy\": \"customer-admin@email.com\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/transfers",
+   "page": "/vipmp/docs/reseller-change/preview-transfer",
+   "section": [
+    "Preview a reseller transfer",
+    "Request Body"
+   ],
+   "body": "{\n  \"type\": \"RESELLER_CHANGE\",\n  \"action\": \"PREVIEW\",\n  \"approvalCode\": \"8318322\",\n  \"resellerId\": \"1000177552\",\n  \"requestedBy\": \"customer-admin@email.com\"\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/subscriptions",
+   "page": "/vipmp/docs/subscription-management/create-subscription",
+   "section": [
+    "Create subscription",
+    "Request body"
+   ],
+   "body": "{\n  \"offerId\": \"65304470CA01012\",\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"renewalQuantity\": 100,\n    \"renewalCode\": \"MOQ_100\",\n    \"flexDiscountCodes\": [\n      \"ABCD-XV54-HG34-78YT\"\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/customers/{customer-id}/subscriptions",
+   "page": "/vipmp/docs/subscription-management/create-subscription",
+   "section": [
+    "Create subscription",
+    "Request body"
+   ],
+   "body": "{\n  \"offerId\": \"65304481CA01A12\",\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"renewalQuantity\": 20,\n    \"renewalCode\": \"MOQ_100\",\n    \"flexDiscountCodes\": [\n      \"ABCD-XV54-HG34-78YT\"\n    ]\n  },\n  \"deploymentId\": \"PR1400001758\",\n  \"currencyCode\": \"JPY\"\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/subscriptions/{subscription-id}",
+   "page": "/vipmp/docs/subscription-management/update-subscription",
+   "section": [
+    "Update subscription",
+    "Request Body"
+   ],
+   "body": "{\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"renewalQuantity\": 7,\n    \"flexDiscountCodes\": [\n      \"ABCD-XV54-HG34-78YT\"\n    ]\n  }\n}"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/customers/{customer-id}/subscriptions/{subscription-id}",
+   "page": "/vipmp/docs/subscription-management/update-subscription",
+   "section": [
+    "Update subscription",
+    "Update a subscription with flexible discount code",
+    "Request"
+   ],
+   "body": "{\n  \"autoRenewal\": {\n    \"enabled\": true,\n    \"flexDiscountCodes\": [\n      \"ABCD-XV54-HG34-78YT\"\n    ]\n  }\n}"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/reports",
+   "page": "/vipmp/sandbox/sandbox-portal/data-exports",
+   "section": [
+    "Test data exports in Sandbox",
+    "API workflow",
+    "Create request"
+   ],
+   "body": "{\n  \"scope\": {\n    \"level\": \"partner\"\n  },\n  \"datasets\": [\n    {\n      \"dataset\": \"propensity\",\n      \"type\": \"churn\",\n      \"filters\": {\n        \"probability\": [\n          \"HIGH\"\n        ]\n      }\n    }\n  ],\n  \"format\": \"csv\"\n}"
   }
  ]
 }
