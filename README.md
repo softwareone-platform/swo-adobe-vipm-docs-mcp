@@ -303,8 +303,8 @@ The server logs to a rotating file so transient failures are debuggable:
 
 ```bash
 pip install -e ".[dev]"
-ruff check src/ tests/ scripts/ examples/
-ruff format --check src/ tests/ scripts/ examples/
+ruff check src/ builder/ tests/ scripts/ examples/
+ruff format --check src/ builder/ tests/ scripts/ examples/
 pytest -v
 ```
 

@@ -24,3 +24,6 @@
 *.jpeg        binary
 *.gif         binary
 *.ico         binary
+
+# Built by builder/, so collapsed in diffs.
+src/vipmp_docs_mcp/data/content-v1.json linguist-generated
