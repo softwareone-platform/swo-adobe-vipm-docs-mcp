@@ -113,7 +113,6 @@ The downloaded content and the log file (`server.log`) are in:
 - These tools are gone, because there is no longer a page cache, sitemap or local index to manage: `warm cache`, `cache stats`, `cache clear`, `refresh sitemap` and `rebuild index`.
 - The SoftwareOne tips tools are gone. Almost all of their topics were never written.
 - `list_vipmp_releases` calls the main stream `production` instead of `api_changes`, and `earlier` is gone.
-- The Claude Desktop extension (`.mcpb`) is no longer published. Use one of the installs above.
 
 ## Contributing
 

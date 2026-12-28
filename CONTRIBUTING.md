@@ -167,7 +167,7 @@ Two things to know when reviewing the PRs:
 
 - **A Dependabot merge does not cut a release.** If a dependency bump should ship, tag
   it (see Releases above).
-- **`ruff` is capped below the next minor** (`>=0.15.0,<0.17`) because lint
+- **`ruff` is capped below the next minor** (`>=0.15.0,<0.18`) because lint
   rules change between minors. Dependabot *will* propose widening that ceiling
   when a new minor lands — it raises the cap rather than leaving ruff alone —
   so treat those PRs as a deliberate decision: check CI is green on the new
